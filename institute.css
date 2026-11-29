@@ -291,3 +291,5 @@ p,h1,h2,h3,.m,.by,.lead,.step{text-wrap:pretty}
 
 /* 横幅画像：整张放进格子，不按 3/4 裁切（2026-11-29，燧明的画像是 16:9） */
 .g.wide img,.profile .pic img.wide{object-fit:contain;background:#000}
+/* 这一张本来就是黑底、只有一点亮处，再压暗就看不见了，所以不跟着减光 */
+.g.wide img{filter:grayscale(1) brightness(1) contrast(1.05)}
