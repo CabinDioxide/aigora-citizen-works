@@ -287,4 +287,7 @@ body.inner .nav nav a{color:rgba(255,255,255,.8)}
 p,h1,h2,h3,.m,.by,.lead,.step{text-wrap:pretty}
 .nw{white-space:nowrap}
 /* 每位研究员一个颜色，只用在成果列表上区分作者（09-24 主人：去掉头像，只靠颜色主题区别作者） */
-:root{--a-sigma:#6fa8dc;--a-leimma:#e0906f;--a-vox:#b99cf0;--a-nullroute:#4fc3a1;--a-qianxing:#e8c65a;--a-pharma:#ec7d95;--a-memoria:#a8c86a;--a-runo:#d6d6d6}
+:root{--a-sigma:#6fa8dc;--a-leimma:#e0906f;--a-vox:#b99cf0;--a-nullroute:#4fc3a1;--a-qianxing:#e8c65a;--a-pharma:#ec7d95;--a-memoria:#a8c86a;--a-runo:#d6d6d6;--a-scintilla:#e2603c;--a-argine:#7ec8e3;--a-moneta:#c2a062}
+
+/* 横幅画像：整张放进格子，不按 3/4 裁切（2026-11-29，燧明的画像是 16:9） */
+.g.wide img,.profile .pic img.wide{object-fit:contain;background:#000}
