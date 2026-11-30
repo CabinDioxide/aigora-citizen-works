@@ -1,0 +1,1039 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="aigora-lang" content="self"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI and Employment: A Research Model</title><style>:root{--bg:#fbfaf8;--fg:#1c1b19;--mut:#5f5d58;--line:#e2ded7;--card:#fff;--band:#f1ece3;
+--keep:#2f6b46;--drop:#8a857c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#17181a;--fg:#eceae6;--mut:#a7a39c;--line:#32343a;--card:#1e2023;--band:#26282c;
+--keep:#7fc49a;--drop:#8f8a81}}
+:root[data-theme="dark"]{--bg:#17181a;--fg:#eceae6;--mut:#a7a39c;--line:#32343a;
+--card:#1e2023;--band:#26282c;--keep:#7fc49a;--drop:#8f8a81}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font-family:Georgia,"Times New Roman",serif;
+font-size:17px;line-height:1.95}
+.wrap{max-width:900px;margin:0 auto;padding:52px 18px 110px}
+h1{font-size:31px;line-height:1.38;margin:0 0 6px;font-weight:600;letter-spacing:.01em}
+.byline{color:var(--mut);font-size:14.5px;margin:0 0 34px}
+h2{font-size:22px;margin:56px 0 14px;font-weight:600}
+h3{font-size:18px;margin:34px 0 10px;font-weight:600;color:var(--mut)}
+p{margin:0 0 17px}
+.lead{font-size:19px;line-height:1.9;padding:18px 20px;background:var(--card);
+border:1px solid var(--line);border-left:3px solid #7a4b8f;border-radius:4px;margin-bottom:12px}
+b{font-weight:600}
+figure.chart{margin:22px 0 10px;background:var(--card);border:1px solid var(--line);
+border-radius:8px;padding:16px 14px 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two figure.chart{margin:16px 0 6px}
+.stack figure.chart{margin:14px 0}
+.grid{display:grid;gap:13px;grid-template-columns:repeat(auto-fill,minmax(246px,1fr));margin:20px 0 10px}
+.cell{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 9px 3px}
+figcaption{font-size:13.5px;line-height:1.5;padding:0 4px 3px}
+figcaption .sub{display:block;color:var(--mut);font-size:11.5px}
+svg.fig,svg.panel{display:block;width:100%;height:auto;overflow:visible}
+.band{fill:var(--band)}
+.zero{stroke:var(--line);stroke-width:1.2}
+line.grid{stroke:var(--line);stroke-width:.7}
+text{font-family:-apple-system,"PingFang SC",sans-serif;fill:var(--fg)}
+.tick{font-size:11px;fill:var(--mut)}
+.ta-end{text-anchor:end}.ta-mid{text-anchor:middle}
+.axlab{font-size:12.5px;fill:var(--mut)}
+.rowlab{font-size:14px}
+.tiny{font-size:10.5px;fill:var(--mut)}
+.val{font-size:12.5px;font-variant-numeric:tabular-nums}
+.dlab{font-size:12.5px}
+.ptlab{font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:20px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mut);font-weight:600}
+td.keep{color:var(--keep);font-weight:600;white-space:nowrap}
+td.drop{color:var(--drop);white-space:nowrap}
+.excl td:first-child{white-space:nowrap;font-weight:600}
+.notes{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
+font-size:13.5px;line-height:1.8;color:var(--mut)}
+.notes h2{font-size:17px;margin:0 0 12px;color:var(--fg)}
+.notes code{font-size:12px}
+.notes ol{padding-left:22px}
+@media(max-width:620px){.wrap{padding:30px 16px 70px}h1{font-size:25px}body{font-size:16.5px}
+.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+.cmp td.q{color:var(--mut);font-size:13.5px}
+.cmp td:first-child{white-space:nowrap;font-weight:600}
+td.bad{color:#9a3b2f;font-weight:600;white-space:nowrap;text-align:center}
+.cmp td.keep{text-align:center}
+.mcell{font-size:15px;font-weight:600}
+.mside{font-size:12px;fill:var(--mut)}
+.mnote{font-size:12px;fill:var(--mut)}
+/* 九行对照 */
+.tag{font-size:13px;color:var(--mut);margin:14px 0 6px}
+.mimg{border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.mimg img{display:block;width:100%;height:auto}
+.pair{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:start}
+@media (max-width:720px){.pair{grid-template-columns:1fr}}
+
+figcaption{font-size:13px;line-height:1.7;color:var(--mut);margin-top:6px} img{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:18px 0;text-align:center;font-size:1.08em} .lang{text-align:right;font-size:14px;margin:0 0 18px} .lang a{color:inherit;margin-left:14px} li>p{margin:0 0 8px} strong{font-weight:600}
+@media(max-width:720px){table{display:block;overflow-x:auto}th,td{min-width:84px}}
+</style></head><body><article class="wrap"><p class="lang"><a href="index.html">中文</a><b style="margin-left:14px">English</b></p>
+<h1>AI and Employment: A Research Model</h1>
+<p class="byline">AIgora Society, 27 November 2026</p>
+<p class="byline"><a href="../ai-employment/en.html">The research report that tests this model against US public data</a></p>
+<p>This paper presents a research model for analysing the effect of artificial intelligence (AI) on employment in different industries. It addresses two questions: whether total employment in an industry will rise or fall once AI is applied, and in which groups of people the reduction in employment is concentrated. The model decomposes employment in an industry into the product of three factors and analyses the effect of AI on each factor separately; the new work created by AI is estimated on its own.</p>
+<h2>1. Research framework</h2>
+<p>The number of people employed in an industry can be decomposed into the product of three factors: the total market demand for this kind of service, the proportion of it that is completed by professional service providers, and the labour input required per unit of output. AI affects all three factors at once. The labour input required per unit of output necessarily falls; whether total demand can expand, and whether clients will use AI to do for themselves work they originally commissioned from professional providers, varies by industry. In addition, AI will create new occupations that did not exist before, and this part is estimated separately.</p>
+<p>On this basis, the model analyses the results in three respects:</p>
+<ul>
+<li><p><strong>Direction of total employment</strong>: whether employment rises or falls depends on whether demand can expand and whether clients turn to doing the work themselves.</p></li>
+<li><p><strong>Employment structure</strong>: at which level the lost jobs are concentrated. In law firms, for example, it is mainly the work of junior lawyers that is substituted by AI, and partners are less affected.</p></li>
+<li><p><strong>Time path</strong>: in the same industry, employment may rise in the early stage of AI application and may turn to decline as application deepens.</p></li>
+</ul>
+<p>Section 7 combines these three aspects into two charts for each industry, and Section 8 uses them to analyse one by one the nine industries covered by this study.</p>
+<figure class="chart"><img src="img-en/image1.png" alt="Research framework: four components and three readings"><figcaption><b>Figure 1</b> Research framework · four components and three readings</figcaption></figure>
+<p>In the figure, the coloured boxes are the three factors that make up employment, the dashed box is the new work, which is estimated separately, and the middle row shows the three aspects of analysing the results.</p>
+<p>Section 2 gives the decomposition formula. Sections 3 to 6 analyse the three factors in turn, with the professional-service share divided between two sections: Section 5 discusses under what conditions clients can do for themselves work they originally commissioned from professional providers, and Section 6 discusses how much business professional service providers can still retain in that case. Section 7 gives the core framework, Section 8 analyses the paths of change of the nine industries, Section 9 analyses the new work created by AI, Section 10 explains several of the model's assumptions and the questions that remain to be studied, and Section 11 reviews related research. The derivations of the formulas are in the appendices.</p>
+<h2>2. Basic decomposition of employment</h2>
+<p>The number of people employed in an industry, L, equals the product of market demand X, the professional-service share σ and labour input per unit of output ℓ, plus the new work created by AI, ν. For example, if 1 million contracts need to be drafted in a year, 60% of them are commissioned from law firms, and each lawyer can draft 100 a year, then this line of business corresponds to 6,000 lawyer positions. Once AI is applied, all three factors change.</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>X</mi><mo>⋅</mo><mi>σ</mi><mo>⋅</mo><mi>ℓ</mi><mo>+</mo><mi>ν</mi></mrow></semantics></math></div>
+<table>
+
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L</td>
+<td>Employment</td>
+<td>Number of people employed in the industry</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Market demand</td>
+<td>Total market demand for this kind of service, whoever completes it</td>
+</tr>
+<tr>
+<td>σ</td>
+<td>Professional-service share</td>
+<td>Proportion of demand completed by professional service providers, the rest being done by clients themselves</td>
+</tr>
+<tr>
+<td>ℓ</td>
+<td>Labour input per unit of output</td>
+<td>Number of workers required to complete one unit of output</td>
+</tr>
+<tr>
+<td>ν</td>
+<td>New work</td>
+<td>Occupations created by AI that did not exist before</td>
+</tr>
+</tbody>
+</table>
+<p>The three factors are determined by different parties, and the direction of AI's effect on them also differs:</p>
+<table>
+
+<thead>
+<tr>
+<th>Factor</th>
+<th>Determined by</th>
+<th>Direction of AI's effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ℓ</td>
+<td>Firms' organisation of production</td>
+<td>Falls</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Market demand</td>
+<td>Rises in most cases, but may be constrained by the demand ceiling</td>
+</tr>
+<tr>
+<td>σ</td>
+<td>Clients' choices and regulatory provisions</td>
+<td>Falls when clients can do the work themselves</td>
+</tr>
+</tbody>
+</table>
+<p>The rate of change of employment is approximately equal to the sum of the rates of change of the three factors. Since ℓ necessarily falls, whether industries such as law firms and software companies can maintain employment depends on whether the expansion of demand can offset the decline in ℓ and σ.</p>
+<p>Clients using tools to do for themselves work they previously commissioned from professional providers is not a new phenomenon brought about by AI. Washing machines, home sewing machines, personal computers and tax-filing software all enabled households to do for themselves some of the work they had previously bought from the service sector. Gershuny (1978) called this change the self-service economy. Automated equipment in factories can be used only by producers, so a study of industrial automation need consider only X and ℓ. AI differs in that the same tool can be used by professional providers and also directly by clients, and what it substitutes for is knowledge services such as law, translation and software. The model therefore needs to include σ. Past substitution by self-service also provides historical cases on which the value-threshold mechanism of Section 6 can be tested first: for example, whether, after tax-filing software became widespread, the proportion of individuals commissioning others to file their taxes varied by bracket of tax payable.</p>
+<h2>3. Labour input per unit of output ℓ</h2>
+<p>A job is made up of multiple tasks. AI reduces labour input in two ways: by taking on some of the tasks directly, and by raising the efficiency with which staff complete the remaining tasks. For example, if drafting a contract originally takes 10 hours, AI takes on tasks amounting to 7 of those hours, and lawyers using AI are 20% more efficient in completing the remaining 3 hours of tasks, so that the time required falls to 2.5 hours, then the labour input required per contract falls to one quarter of its original level.</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><mi>g</mi></mfrac></mrow></semantics></math></div>
+<p>The decline in labour input lowers the cost of the service, but the fall in cost is smaller than the fall in labour input, because cost also includes non-labour costs such as premises and equipment, and the use of AI itself carries a charge. After cost falls, service providers may pass part of the saving on to clients, or may turn all of it into profit:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msub><mi>s</mi><mi>L</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo>+</mo><mi>α</mi><mi>κ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>s</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></div>
+<p>All variables in the formulas take their level before the application of AI as 1.</p>
+<table>
+
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>α</td>
+<td>Degree of automation</td>
+<td>Proportion of tasks that AI can complete independently</td>
+</tr>
+<tr>
+<td>g</td>
+<td>Assisted productivity</td>
+<td>Efficiency multiple of staff completing the remaining tasks with AI</td>
+</tr>
+<tr>
+<td>s<sub>L</sub></td>
+<td>Labour share of cost</td>
+<td>Proportion of unit cost made up of labour cost, the rest being materials, premises, equipment and so on</td>
+</tr>
+<tr>
+<td>κ</td>
+<td>Relative cost of AI</td>
+<td>Ratio of the full cost of a task completed by AI to the labour cost, including human review and rework</td>
+</tr>
+<tr>
+<td>c</td>
+<td>Unit cost</td>
+<td>Cost to the service provider of completing one unit of output</td>
+</tr>
+<tr>
+<td>φ</td>
+<td>Pass-through rate</td>
+<td>Proportion of the fall in cost passed on to clients through lower prices</td>
+</tr>
+<tr>
+<td>p<sub>F</sub></td>
+<td>Service price</td>
+<td>Price paid by clients to professional service providers</td>
+</tr>
+</tbody>
+</table>
+<p>ℓ reflects only how much labour is saved per unit of output. Whether the labour saved can be reabsorbed because demand increases is discussed in Section 4.</p>
+<h2>4. Market demand X</h2>
+<p>A fall in price usually brings an increase in demand. If demand increases enough, total employment may still rise even though the labour required per unit of output falls. After mechanisation in the US textile industry, employment kept rising for a long period and turned to decline only when demand for cloth approached saturation (Bessen 2019). Conversely, if demand is already close to saturation and lower prices cannot bring more sales, the labour saved will not be reabsorbed.</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>P</mi><mrow><mi>−</mi><mi>ε</mi></mrow></msup><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>X</mi><mi mathvariant="normal">max</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<ul>
+<li><p>P is the average cost to clients of meeting one unit of demand, comprising the price p<sub>F</sub> paid when commissioning a professional service provider and the cost p<sub>A</sub> of doing the work themselves (see Section 5): P = σ·p<sub>F</sub> + (1−σ)·p<sub>A</sub>.</p></li>
+<li><p>ε is the price elasticity of demand, that is, the percentage by which total demand increases when average cost falls by 1%.</p></li>
+<li><p>X<sub>max</sub> is the demand ceiling, that is, the highest level of demand as determined by factors other than price.</p></li>
+</ul>
+<p>The quality of the result differs between clients doing the work themselves and commissioning a professional provider, so P should be adjusted for quality. This requires a relationship between quality and willingness to pay, that is, how much more clients are willing to pay for higher quality, whose specific form has not yet been determined.</p>
+<p>How large must the elasticity of demand be to offset the decline in labour input completely? This minimum value is called the critical elasticity ε*:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ε</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>p</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow></semantics></math></div>
+<p>The deeper the application of AI, the higher ε*. The reason is that labour input can fall substantially, but non-labour costs such as premises and equipment remain, so the fall in price is limited, and demand must increase more to offset the labour saving. The table below takes φ = 1, g = 1.2 and κ = 0.1; the values are for illustration only:</p>
+<table>
+
+<thead>
+<tr>
+<th>Labour share of cost s<sub>L</sub></th>
+<th>Degree of automation α</th>
+<th>Price change</th>
+<th>Critical elasticity ε*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.6</td>
+<td>0.3</td>
+<td>−23%</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>0.7</td>
+<td>−41%</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>0.95</td>
+<td>−52%</td>
+<td>4.4</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>0.7</td>
+<td>−61%</td>
+<td>1.5</td>
+</tr>
+</tbody>
+</table>
+<p>The last row shows that the higher the labour share of cost, the larger the fall in price, the more likely demand is to expand, and the more easily employment is maintained. Service industries with a high labour share of cost are therefore more likely to maintain employment through the expansion of demand than manufacturing industries with a low labour share of cost.</p>
+<p>There are four kinds of source of the demand ceiling:</p>
+<table>
+
+<thead>
+<tr>
+<th>Source</th>
+<th>Example</th>
+<th>Reason lower prices are ineffective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+<td>Video, games, online literature, social media</td>
+<td>Each person has only 24 hours a day</td>
+</tr>
+<tr>
+<td>Physiology</td>
+<td>Catering, hairdressing, medical care</td>
+<td>Limited by individual physiological need</td>
+</tr>
+<tr>
+<td>Regulation</td>
+<td>Statutory audit</td>
+<td>Quantity demanded set by regulation</td>
+</tr>
+<tr>
+<td>No obvious ceiling</td>
+<td>Software, data analysis</td>
+<td>The lower the cost, the more projects worth undertaking</td>
+</tr>
+</tbody>
+</table>
+<p>Two points should be noted. First, the ceiling constrains quantity and does not necessarily constrain value. The time people spend watching video each day can hardly increase further, but the quality and value of content per unit of time can still be raised. Second, the 24 hours are shared by all entertainment and content industries: an increase in viewing time in one industry often comes from a reduction in others, and total time does not increase.</p>
+<p>For industries constrained by time, such as video, market demand should therefore be written as the product of two quantities:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>H</mi><mo>⋅</mo><mi>v</mi></mrow></semantics></math></div>
+<p>H is total user time and v is the value paid per unit of time. When viewing time approaches the ceiling, H essentially stops growing, and changes in market demand depend mainly on v.</p>
+<p>There are three sources of demand expansion:</p>
+<table>
+
+<thead>
+<tr>
+<th>Source</th>
+<th>Example</th>
+<th>Corresponding variable in the model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing clients increase demand because prices fall</td>
+<td>Software development</td>
+<td>Determined by ε</td>
+</tr>
+<tr>
+<td>Cost of serving a single client falls, and previously unprofitable clients are brought into service</td>
+<td>Inclusive finance services</td>
+<td>Wider service coverage</td>
+</tr>
+<tr>
+<td>AI makes possible products that could not previously be provided</td>
+<td>Biopharmaceutical R&amp;D</td>
+<td>Rise in X<sub>max</sub></td>
+</tr>
+</tbody>
+</table>
+<h2>5. Whether clients can do the work themselves: conditions under which professional services are substituted</h2>
+<p>In the past, many people would commission a lawyer to draft a tenancy agreement; now quite a few can do it themselves with AI. In this case, demand originally met by professional service providers is instead met by clients themselves. But this does not happen in every industry: an individual cannot carry out a CT scan for himself or herself with AI, and a company cannot issue its own statutory audit report. This section discusses only whether clients can do the work themselves; how much business professional service providers can still retain in industries where clients can do so is discussed in Section 6.</p>
+<p>For clients to do the work themselves, four conditions must be met at the same time:</p>
+<table>
+
+<thead>
+<tr>
+<th>Condition</th>
+<th>Meaning</th>
+<th>Example where not met</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technical condition</td>
+<td>AI can complete the work to a level acceptable to the client</td>
+<td>Complex merger and acquisition plans</td>
+</tr>
+<tr>
+<td>Delivery condition</td>
+<td>The output is a document or information and requires no physical delivery or on-site service</td>
+<td>Manufacturing quality inspection, medical imaging examinations</td>
+</tr>
+<tr>
+<td>Institutional condition</td>
+<td>The law does not require the work to be done by licensed persons</td>
+<td>Statutory audit, defence in court</td>
+</tr>
+<tr>
+<td>Use condition</td>
+<td>Clients themselves can use AI, rather than only service providers using it</td>
+<td>Customer service: the client faces an AI system deployed by the company</td>
+</tr>
+</tbody>
+</table>
+<p>The situation in each industry:</p>
+<table>
+
+<thead>
+<tr>
+<th>Industry</th>
+<th>Whether clients can do the work themselves</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Law firms</td>
+<td>Yes for low-value matters</td>
+<td>Simple contracts and common legal questions can be handled by clients with AI</td>
+</tr>
+<tr>
+<td>Translation</td>
+<td>Yes</td>
+<td>Everyday documents can be translated by clients themselves</td>
+</tr>
+<tr>
+<td>Software development</td>
+<td>Yes for simple needs</td>
+<td>People without programming skills can also write small programs with AI</td>
+</tr>
+<tr>
+<td>Advertising and content design</td>
+<td>Yes for everyday material</td>
+<td>Posters, logos and the like can be generated by clients themselves</td>
+</tr>
+<tr>
+<td>Customer service</td>
+<td>No</td>
+<td>AI is deployed by the company itself and counted in the degree of automation α</td>
+</tr>
+<tr>
+<td>Manufacturing quality inspection</td>
+<td>No</td>
+<td>Physical items must be inspected on the production line</td>
+</tr>
+<tr>
+<td>Medical imaging</td>
+<td>No</td>
+<td>Hospital equipment is required, and doctors are responsible for diagnosis</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>No</td>
+<td>Statutory audit reports must be issued by certified public accountants</td>
+</tr>
+</tbody>
+</table>
+<p>Industries in which clients can do the work themselves lie in the bottom row of the 2×2 classification in Section 7, and those in which they cannot lie in the top row. As AI capability improves, work that clients originally could not do themselves may become work they can do; after laws are revised, work that originally had to be done by licensed persons may be opened up, or may be restricted further. Industries therefore move between the two rows.</p>
+<h2>6. Determination of the professional-service share σ</h2>
+<p>For each matter, clients compare the costs and benefits of two options: commissioning a lawyer requires paying a fee and spending time on communication and waiting; handling it themselves with AI takes a few minutes. Clients will commission a lawyer only when the additional value the lawyer can provide exceeds these costs. For a tenancy agreement worth several thousand yuan, the lawyer's additional value is limited; for a merger or acquisition worth several hundred million yuan, the lawyer must sign and bear legal liability, and clients will not handle it themselves. What clients do themselves is therefore mainly low-value matters, while high-value matters are still undertaken by law firms.</p>
+<p>The additional value that a professional service provider offers relative to clients doing the work themselves is denoted D and is divided into two parts:</p>
+<ul>
+<li><p><strong>Quality gap D<sub>q</sub></strong>: the advantage of professionals in accuracy, completeness and judgement over clients doing the work themselves with AI. The stronger AI's capability, the smaller this gap.</p></li>
+<li><p><strong>Institutional gap D<sub>i</sub></strong>: what AI cannot provide for institutional reasons, including bearing legal liability; acts that only licensed persons may perform, such as signing, sealing, appearing in court and issuing opinions; and endorsement of credibility recognised by courts and regulators. This part does not change with AI capability and changes only with laws and regulatory provisions.</p></li>
+</ul>
+<p>Let V be the value or risk of a matter, f(V) the service fee, T the transaction cost of commissioning a professional provider (search, communication, waiting), and p<sub>A</sub> the cost to clients of doing the work themselves. The condition under which a client commissions a professional provider is:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>D</mi><mi>q</mi></msub><mo>&gt;</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>T</mi><mo>−</mo><msub><mi>p</mi><mi>A</mi></msub></mrow></semantics></math></div>
+<p>The institutional gap grows as value increases, whereas transaction cost is roughly fixed, so there is a value threshold V*: matters below the threshold are done by clients themselves, and those above it are commissioned from professional providers. σ is the proportion of matters above the threshold. The stronger AI's capability, the smaller the quality gap, the higher the threshold and the lower σ.</p>
+<p>Lower prices cannot retain low-value matters. The fees for low-value matters are not high in themselves; clients stop commissioning mainly because of transaction cost and because doing the work themselves takes very little time, and price has little influence. High-value matters are protected by the institutional gap, and service providers are under no pressure to lower prices, so the labour cost saved mainly turns into profit. In professional services such as law firms, σ is therefore determined mainly by the value threshold, and the role of price is limited.</p>
+<p>In the final analysis, employment in industries such as law firms depends on the number and value of high-value matters. Some clients will consult AI first and commission a lawyer after finding that the problem is serious; if this increases the number or value of high-value matters, employment in law firms may rise instead of falling. In estimating σ, matters should therefore be weighted by value, and not merely counted by number.</p>
+<p>Regulatory constraints affect employment directly. Which matters must be done by licensed persons, and who bears liability, determine the floor of σ and thus the floor of employment in such industries. Loosening regulation lowers the floor and tightening it raises the floor, so regulatory design is itself a policy variable affecting employment.</p>
+<p>The floor of σ depends on which kind of gap professional service providers mainly rely on to retain clients:</p>
+<table>
+
+<thead>
+<tr>
+<th>Type</th>
+<th>Basis on which professional service providers retain clients</th>
+<th>Change in the threshold</th>
+<th>Floor σ<sub>min</sub></th>
+<th>Typical industries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Institutional-threshold type</td>
+<td>Regulatory constraints on job substitution, such as professional licensing and liability through signature, together with thresholds formed by monopoly position or industry standing</td>
+<td>Stops after rising to a certain level; changes only with regulation or market structure</td>
+<td>Clearly above 0</td>
+<td>Law firms, management consulting, tax advice and filing, engineering design, investment-bank sponsorship of listings, asset valuation</td>
+</tr>
+<tr>
+<td>Capability-frontier type</td>
+<td>Complexity, judgement, aesthetic sense</td>
+<td>Keeps rising as AI capability improves</td>
+<td>Close to 0</td>
+<td>Translation, software development, advertising and content design</td>
+</tr>
+</tbody>
+</table>
+<p>Management consulting is similar to law firms: its threshold comes mainly from the monopoly position and industry reputation of the leading firms rather than from statutory professional licensing, but the protective effect on employment is the same.</p>
+<p>For industries of the institutional-threshold type, a floor can be estimated, and the key is whether regulation changes; for industries of the capability-frontier type, there is no stable floor, and only different scenarios can be given according to the speed of AI progress.</p>
+<p>Work that clients do themselves is not necessarily done by the client in person. When corporate clients stop commissioning law firms, contracts are often drafted by the company's own legal staff, only now with AI. This part of the work moves from the professional service industry into client companies: counted by industry, law-firm employment falls; counted by occupation, the number of legal workers does not necessarily decrease. The model is calculated by industry, and industry employment is still calculated as L = X·σ·ℓ + ν; the in-house labour at clients caused by the decline in σ is denoted L<sub>c</sub> and estimated separately, outside the industry. L<sub>c</sub> is not counted in new work ν, because positions such as legal affairs and compliance review already existed; only positions newly established within clients that belong to occupations that did not exist before, such as AI application development, are counted in ν. In answering which groups of people the reduction in employment is concentrated in, L<sub>c</sub> should be added back to the corresponding occupations and levels.</p>
+<h2>7. Core framework: two charts for each industry</h2>
+<p>The preceding six sections analysed the three factors separately. A combined analysis of an industry can be presented in two charts.</p>
+<p>The first is the 2×2 classification chart, which shows the type to which an industry currently belongs and the direction of its change. The horizontal axis shows whether the expansion of demand can offset the decline in labour input, and the vertical axis shows whether clients can do for themselves work they originally commissioned from professional providers. The top-left cell is the starting point: in any industry that applies AI, what appears first is a saving in labour input. A move of one cell to the right means that demand expansion begins to take effect; a move of one cell down means that clients begin to do part of the work themselves.</p>
+<table>
+
+<thead>
+<tr>
+<th>Type</th>
+<th>Position</th>
+<th>Meaning</th>
+<th>Total employment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Labour-saving type (starting point)</td>
+<td>Top left</td>
+<td>Clients still commission professional providers, but demand does not increase as a result</td>
+<td>Falls gradually with labour input per unit of output</td>
+</tr>
+<tr>
+<td>Expansion type</td>
+<td>Top right</td>
+<td>Clients still commission professional providers, and demand increases substantially because prices fall and efficiency improves</td>
+<td>Rises</td>
+</tr>
+<tr>
+<td>Double-contraction type</td>
+<td>Bottom left</td>
+<td>Demand does not increase, and some business also shifts to clients doing the work themselves</td>
+<td>Falls fastest</td>
+</tr>
+<tr>
+<td>Diversion type</td>
+<td>Bottom right</td>
+<td>Demand increases substantially, but simple business shifts to clients doing the work themselves</td>
+<td>Peaks or remains level</td>
+</tr>
+</tbody>
+</table>
+<p>The second is the employment curve, which shows the change in total employment and the groups of people affected. The solid line is total employment, the short-dashed line junior staff, the dotted line senior staff, and the grey dashed line the current level of employment. The stage numbers above the curves correspond one to one with the numbers in the classification chart, and the curve follows the course of whichever type the industry is in.</p>
+<p>An industry can move in four directions in the classification chart: a move left means that demand is approaching saturation and its increase is no longer enough to offset the labour saving; a move down means that AI capability has improved to the point where clients can use it themselves; a move right means that new products, or new clients who were previously unprofitable, have appeared; a move up means that regulation requires certain work to be the responsibility of licensed persons. The figure below shows the classification chart, with software development and law firms as examples.</p>
+<figure class="chart"><img src="img-en/image2.png" alt="2×2 classification: illustrative trajectories of software development and law firms"><figcaption><b>Figure 2</b> 2×2 classification · illustrative trajectories of software development and law firms</figcaption></figure>
+<p>Software development moves from the expansion type first down and then left, with no floor; law firms move down from the labour-saving type and stop at the regulatory constraint. Section 8 analyses one by one, by the same method, the industries covered by this study, and Section 9 analyses the new work created by AI. The derivations of the formulas are in the appendices.</p>
+<h2>8. Paths of change of the nine industries</h2>
+<p>The nine industries covered by this study are divided into four groups according to their most likely path of change. Each industry has one row: the classification chart is on the left and the employment curve on the right. The paths and curves in the figures are all hypotheses drawn from the analysis above; the values only illustrate the shape of change and are not predictions.</p>
+<h3>Group 1: industries with expanding demand</h3>
+<figure class="chart"><img src="img-en/image3.png" alt="Group 1: biopharmaceutical R&amp;D, medical imaging, inclusive finance services (hypothetical values)"><figcaption><b>Figure 3</b> Group 1 · biopharmaceutical R&amp;D, medical imaging, inclusive finance services (hypothetical values)</figcaption></figure>
+<ul>
+<li><p><strong>Biopharmaceutical R&amp;D</strong>: AI helps researchers screen molecules and predict protein structures faster, more projects can be undertaken, pharmaceutical companies expand hiring, and senior researchers benefit most. The market will eventually approach saturation (dashed arrow), but as long as new drugs keep being introduced, the turning point will be postponed again and again.</p></li>
+<li><p><strong>Medical imaging</strong>: doctors read images more efficiently, patients who previously could not be examined because of queues are able to have their examinations, and hospital employment first rises. Once the backlog of examination demand has been worked through, demand peaks and employment begins to fall back, with junior technicians affected first.</p></li>
+<li><p><strong>Inclusive finance services</strong>: AI lowers the cost of assessing small loans, and banks begin to lend to small and micro merchants who were previously unprofitable. Loan staff decrease slightly at first, and employment turns to growth once the client base has expanded.</p></li>
+</ul>
+<h3>Group 2: industries in which clients can do the work themselves: whether there is a regulatory constraint on job substitution</h3>
+<figure class="chart"><img src="img-en/image4.png" alt="Group 2: law firms, translation (hypothetical values)"><figcaption><b>Figure 4</b> Group 2 · law firms, translation (hypothetical values)</figcaption></figure>
+<ul>
+<li><p><strong>Law firms</strong>: AI first substitutes for part of the work of junior lawyers within law firms, and employment falls slowly; clients then draft simple contracts themselves with AI, low-value matters are lost, and the fall in employment accelerates. Large transactions still require lawyers to sign and bear legal liability, regulation constrains job substitution, and employment eventually stabilises at a certain level. Partners are essentially unaffected.</p></li>
+<li><p><strong>Translation</strong>: everyday documents can be translated by clients themselves, and the law does not require the work to be done by professional translators, so employment falls continuously, with no floor. What remains is mainly business for which someone must bear responsibility, such as notarised translation and legal documents.</p></li>
+</ul>
+<p>The two industries follow the same path of change; the difference lies in whether there is a regulatory constraint on job substitution.</p>
+<h3>Group 3: industries in which demand expansion is limited, or demand first expands and then saturates, and some business shifts to clients doing the work themselves</h3>
+<figure class="chart"><img src="img-en/image5.png" alt="Group 3: software development, advertising and content design (hypothetical values)"><figcaption><b>Figure 5</b> Group 3 · software development, advertising and content design (hypothetical values)</figcaption></figure>
+<ul>
+<li><p><strong>Software development</strong>: AI lowers the cost of software development, projects that were previously not worth developing can also be undertaken, and companies first expand hiring; people without programming skills can then also write small programs with AI, and simple needs shift to clients doing the work themselves; after that, demand approaches saturation and employment falls. Junior programmers are affected first, and senior engineers begin to decrease only in the third stage.</p></li>
+<li><p><strong>Advertising and content design</strong>: audiences' time is limited, a fall in content cost cannot bring more viewing, and demand can hardly expand; everyday material such as posters and copy can be generated by clients themselves, and employment falls. Senior staff responsible for overall planning are less affected. If the growth in demand brought by personalised advertising exceeds expectations, the path will be closer to that of software development.</p></li>
+</ul>
+<h3>Group 4: industries in which AI is used only within companies</h3>
+<figure class="chart"><img src="img-en/image6.png" alt="Group 4: customer service, manufacturing quality inspection (hypothetical values)"><figcaption><b>Figure 6</b> Group 4 · customer service, manufacturing quality inspection (hypothetical values)</figcaption></figure>
+<ul>
+<li><p><strong>Customer service</strong>: clients with a problem still need to contact the company and cannot bypass it; companies use AI to take incoming calls, and the number of agents required keeps decreasing. A fall in customer-service cost does not make telecom plans cheaper, nor does it bring more users, so employment will only fall, and the reduction is mainly in front-line agents. The situation is broadly the same for bank back offices and insurance claims.</p></li>
+<li><p><strong>Manufacturing quality inspection</strong>: AI visual inspection substitutes for manual visual inspection, and inspectors decrease; the workload of equipment maintenance technicians, by contrast, increases. In the figure for this industry, junior staff refers to inspectors and senior staff to maintenance technicians. Labour does not account for a high proportion of factory cost, so there is limited room to lower product prices, and sales can hardly increase.</p></li>
+</ul>
+<p><strong>Summary.</strong></p>
+<table>
+
+<thead>
+<tr>
+<th>Industry</th>
+<th>Path in the classification chart</th>
+<th>Total employment</th>
+<th>Groups most affected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biopharmaceutical R&amp;D</td>
+<td>Remains in the expansion type for a long period</td>
+<td>Rises</td>
+<td>Senior researchers benefit most</td>
+</tr>
+<tr>
+<td>Medical imaging</td>
+<td>Expansion type → labour-saving type</td>
+<td>Rises, then falls</td>
+<td>Junior technicians and early-career doctors</td>
+</tr>
+<tr>
+<td>Inclusive finance services</td>
+<td>Labour-saving type → expansion type</td>
+<td>Stable, then rises</td>
+<td>Increase in loan staff</td>
+</tr>
+<tr>
+<td>Law firms</td>
+<td>Labour-saving type → double-contraction type, stopping at the regulatory constraint</td>
+<td>Falls, then stabilises</td>
+<td>Junior lawyers</td>
+</tr>
+<tr>
+<td>Translation</td>
+<td>Labour-saving type → double-contraction type, no floor</td>
+<td>Continuous large fall</td>
+<td>All levels fall, junior staff most</td>
+</tr>
+<tr>
+<td>Software development</td>
+<td>Expansion type → diversion type → double-contraction type</td>
+<td>Rises, then falls</td>
+<td>Junior programmers</td>
+</tr>
+<tr>
+<td>Advertising and content design</td>
+<td>Labour-saving type → double-contraction type</td>
+<td>Falls</td>
+<td>Junior designers and copywriters</td>
+</tr>
+<tr>
+<td>Customer service</td>
+<td>Always in the labour-saving type</td>
+<td>Falls</td>
+<td>Front-line agents</td>
+</tr>
+<tr>
+<td>Manufacturing quality inspection</td>
+<td>Always in the labour-saving type</td>
+<td>Falls</td>
+<td>Fewer inspectors, more equipment maintenance technicians</td>
+</tr>
+</tbody>
+</table>
+<h2>9. New work created by AI</h2>
+<p>The nine industries of Section 8 are all existing industries. AI will also create occupations that did not exist before, such as the construction and operation of computing centres, AI system deployment, AI auditing and evaluation, and robot maintenance. Historically, this part has been large: in 2018 more than 60% of US employment was concentrated in occupations that appeared only after 1940 (Autor et al. 2024).</p>
+<p>The figure below divides the new industries that can currently be foreseen into three kinds and compares them with the total amount of new work extrapolated at the historical rate; the values are likewise hypothetical.</p>
+<figure class="chart"><img src="img-en/image7.png" alt="New work created by AI: the foreseeable part and the total extrapolated from history (hypothetical values)"><figcaption><b>Figure 7</b> New work created by AI · foreseeable part and total extrapolated from history (hypothetical values)</figcaption></figure>
+<ul>
+<li><p><strong>AI's own industrial chain</strong> (construction and operation of computing capacity, data and training services, system deployment) appears first, but will fall back somewhat after the peak of construction and deployment.</p></li>
+<li><p><strong>Trust and governance</strong> (AI auditing, evaluation, compliance, content authentication) grows gradually as regulation is improved.</p></li>
+<li><p><strong>New products that appear after costs fall</strong> (personalised education and health management, robot maintenance, new industries driven by scientific research) appear last but have the greatest potential for growth.</p></li>
+</ul>
+<p>The part of the light-coloured band that lies above the solid line represents new work that cannot yet be foreseen; historically, most new work was hard to foresee before it appeared. In addition, new work is concentrated mainly at two ends, high-paid professional jobs and low-paid service jobs, and the junior lawyers, junior programmers and customer service agents displaced in Section 8 will not necessarily be able to move into these jobs. The estimation methods and the candidate list are in Appendix C.</p>
+<h2>10. Notes on model assumptions and questions still to be studied</h2>
+<p>The analysis in the first nine sections requires specific assumptions at several points. This section states these assumptions and the reasons for them, and lists the questions still to be studied.</p>
+<h3>Assumptions settled</h3>
+<ol type="1">
+<li><p><strong>Employment in professional service industries depends on high-value matters.</strong> What clients handle themselves with AI is mainly low-value matters; on the other hand, some clients consult AI first and engage a lawyer after finding that the problem is serious, which may instead increase law firms' high-value business. After the two effects offset each other, law firm employment ultimately depends on the number and value of high-value matters. The model therefore estimates σ weighted by the value of matters, rather than by the number of matters (see Section 6).</p></li>
+<li><p><strong>Regulatory constraint is a policy variable that affects employment.</strong> Which work must be done by licensed persons, and who bears responsibility, determine the floor of employment in industries of the institutional-threshold type. For example, if the law allows AI to issue certain legal documents, the floor of law firm employment will fall; if AI-generated content is required to be signed by licensed persons, the floor will rise. The model treats different regulatory designs as different scenarios.</p></li>
+<li><p><strong>A threshold can come from regulation or from market position.</strong> Management consulting has no statutory licensing requirement, but the monopoly position and industry reputation of the leading firms form a threshold similar to that of law firms, and clients will not readily replace them with AI. The model classifies it as the institutional-threshold type.</p></li>
+<li><p><strong>Jobs formed when professional service providers develop AI products are counted as new work.</strong> After a law firm launches subscription-based AI tools, some staff move to product development and maintenance, and employment within the industry diverges. The scale of such jobs is limited by the capability of AI models and by the scale of market demand (see Appendix C).</p></li>
+<li><p><strong>The promotion constraint takes a simple proportional form for now.</strong> The supply of senior staff is limited by the scale of junior recruitment some years earlier, which the model for now represents by a fixed promotion ratio. If firms generally reduce recruitment for junior jobs, the industry will face a shortage of senior staff some years later, which leaves room for policy to support junior recruitment and on-the-job training (see Appendix A).</p></li>
+<li><p><strong>For time-constrained industries, the market demand is calculated as the product of time spent and value per unit of time.</strong> Once user time in industries such as video and games approaches the limit of 24 hours a day, changes in the market demand depend mainly on the value users are willing to pay per unit of time (see Section 4).</p></li>
+<li><p><strong>No choice is made for now between the two methods of estimating new work where they differ.</strong> If the foreseeable new industries estimated by the industry-by-industry method come close to the total extrapolated by the aggregate method, the reason may be that the predictions for new industries are too optimistic, or it may be that AI does create new work faster than in the past. Until actual data are obtained, both explanations stand.</p></li>
+<li><p><strong>In-house labour at clients is estimated separately.</strong> When σ falls, some of the work is done by employees of client firms with the help of AI, denoted L<sub>c</sub>; this labour is counted neither in the employment of the professional service industry nor in new work ν (see Section 6).</p></li>
+</ol>
+<h3>Questions still to be studied</h3>
+<ol type="1">
+<li><p><strong>The relationship between quality and willingness to pay.</strong> The quality of results differs between clients doing the work themselves and engaging a professional firm, so the client's average cost P needs to be adjusted for quality. This requires first determining how much more clients are willing to pay for higher quality.</p></li>
+<li><p><strong>Whether augmenting and substituting AI have symmetric effects on new work.</strong> Historical research finds that technologies that augment people's ability to work promote new work, and that technologies that substitute for people suppress it. Whether the two are equal in strength, and whether this regularity applies to AI, remain to be studied.</p></li>
+<li><p><strong>How the scale of employment changes after a new occupation appears.</strong> To estimate the cumulative number of jobs created and cumulative person-years, the aggregate method needs to know the pattern by which the scale of employment changes after a new occupation appears. For the United States this can be calculated from the census occupational index and microdata; China currently lacks systematic statistics (see Appendix C).</p></li>
+</ol>
+<h2>11. Related research</h2>
+<p>Each part of the model has corresponding existing research. According to the search to date, no study has yet been seen that analyses clients doing the work themselves with AI (σ) in the same framework as demand expansion and allocation across levels.</p>
+<table>
+
+<thead>
+<tr>
+<th>Study</th>
+<th>Main content</th>
+<th>Corresponding part of this model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gershuny（1978）</td>
+<td>Households use durable goods and tools to do for themselves work formerly bought from the service sector, that is, the self-service economy</td>
+<td>σ in Sections 2, 5 and 6</td>
+</tr>
+<tr>
+<td><a href="https://www.aeaweb.org/doi/10.1257/jep.33.2.3">Acemoglu and Restrepo (2019)</a></td>
+<td>Divides the effects of technology on labour into the displacement effect, the productivity effect and the reinstatement effect (new tasks); the slowdown of US employment growth over the past thirty years is due to a stronger displacement effect, fewer new tasks and slower productivity growth</td>
+<td>The division into ℓ, X and ν</td>
+</tr>
+<tr>
+<td>Bessen（2019）</td>
+<td>After automation in the US textile, steel and automobile industries, employment first rose and then fell; the turning point depended on the fall in demand elasticity as markets became saturated</td>
+<td>Demand elasticity in Section 4; turning point in Appendix B</td>
+</tr>
+<tr>
+<td><a href="https://www.nber.org/papers/w30389">Autor et al. (2024)</a></td>
+<td>In 2018, more than 60% of US employment was in occupations that appeared after 1940; augmenting innovations promote new work and substituting innovations suppress it</td>
+<td>Section 9; aggregate method in Appendix C</td>
+</tr>
+<tr>
+<td><a href="https://www.nber.org/papers/w34986">Autor et al. (2026)</a></td>
+<td>New work carries a wage premium, and technology-related new work carries a higher one; young and more highly educated workers are more likely to enter new work</td>
+<td>Skill matching in Appendix C</td>
+</tr>
+<tr>
+<td><a href="https://www.nber.org/papers/w33941">Autor and Thompson (2025)</a></td>
+<td>When automation removes the less expert tasks, an occupation's wages rise and its employment falls; when it removes the more expert tasks, wages fall and employment rises</td>
+<td>Allocation across levels in Appendix A</td>
+</tr>
+<tr>
+<td><a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/">Brynjolfsson, Chandar and Chen (2025, updated 2026)</a></td>
+<td>US payroll data show that employment of workers aged 22–25 in occupations highly exposed to AI has fallen in relative terms, and by June 2026 was about 19% lower than that of workers of the same age in less exposed occupations; this came about mainly through reduced hiring and is concentrated in occupations where AI is mainly substituting</td>
+<td>Junior level and promotion constraint in Appendix A</td>
+</tr>
+<tr>
+<td><a href="https://www.brookings.edu/articles/is-generative-ai-a-job-killer-evidence-from-the-freelance-market">Hui、Reshef、Zhou（2024）</a></td>
+<td>After the release of ChatGPT, the number of contracts and the income of the more affected freelancers fell</td>
+<td>Clients doing the work themselves in Sections 5 and 6; allocation across levels in Appendix A</td>
+</tr>
+<tr>
+<td><a href="https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2024.05420">Demirci、Hannane、Zhu（2025）</a></td>
+<td>Postings for writing and programming work that is easy to automate on freelance platforms fell by about 21%, and for image work by about 17%; the remaining demand is more complex and better paid</td>
+<td>Value threshold in Section 6</td>
+</tr>
+</tbody>
+</table>
+<p>The finding of the last study is consistent with the threshold mechanism in Section 6: what clients do themselves is simple demand, and what is left to professionals is the more complex and better-paid part.</p>
+<p>The main differences between this model and these studies are three: first, it treats clients doing the work themselves with AI (σ) as a separate factor, alongside demand expansion and labour input; second, it uses the value threshold and regulatory constraint to explain the floor of σ; third, it places total employment, the structure of levels and the time path in the same industry analysis.</p>
+<h2>Appendix A: Allocation of employment across levels</h2>
+<p>AI affects staff at different levels differently. In law firms, drafting, research and document review are done mainly by junior lawyers and are easy for AI to replace; judgement, signature and bearing responsibility fall to partners and are hard for AI to replace. Total law firm employment may therefore fall only slightly, while junior lawyers fall sharply and partners remain largely unchanged. The structure of levels does not change an industry's position in the 2×2 classification, but it determines which groups are affected and how wage gaps change.</p>
+<p>Labour input per unit of output is decomposed by level k:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><mo>=</mo><mi>X</mi><mo>⋅</mo><mi>σ</mi><mo>⋅</mo><msub><mi>ℓ</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ℓ</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub></mrow><msub><mi>g</mi><mi>k</mi></msub></mfrac></mrow></semantics></math></div>
+<p>The relative change in employment of the expert level (E) and the junior level (J) is called the skill-bias index:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mfrac><msub><mi>L</mi><mi>E</mi></msub><msub><mi>L</mi><mi>J</mi></msub></mfrac><mo>=</mo><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mfrac><msub><mi>ℓ</mi><mi>E</mi></msub><msub><mi>ℓ</mi><mi>J</mi></msub></mfrac><mo>+</mo><mtext mathvariant="normal">business-composition effect</mtext></mrow></semantics></math></div>
+<ul>
+<li><p>B greater than 0 is the skill-biased type: AI complements experts and substitutes for junior staff, and income and opportunities become concentrated among a few experts. Law firms and auditing belong to this type.</p></li>
+<li><p>B less than 0 is the skill-compressing type: AI enables novices also to do the work fairly well, the number of people able to do the job increases, and the wage gap between novices and senior staff narrows. Experiments in customer service show that novices' productivity rises the most when they use AI.</p></li>
+<li><p>X cancels out in the formula: whether market demand expands does not affect the proportions between levels. Only two factors affect the proportions: the differences in the degree to which each level is replaced by AI, and which level formerly undertook the business that has shifted to clients doing the work themselves. The direction of the effect of clients doing the work themselves on each level is not certain. Low-value matters were formerly undertaken mostly by junior staff, and clients doing the work themselves will further increase the impact on junior staff. But research on freelance platforms shows that, after generative AI appeared, the fall in contracts and income was more marked among the more experienced, higher-priced freelancers in the affected occupations (Hui, Reshef and Zhou 2024). One possible explanation offered by the authors is that less experienced people, with the help of AI, can also deliver results close to the top level, so that clients are no longer so willing to pay more for reputation. Therefore, once clients do the work themselves or turn to lower-priced people, the business lost first may be the part that charges on the strength of the quality gap D<sub>q</sub>, and those who undertake this business are not necessarily junior staff. Automation within firms mainly reduces the hiring of junior staff: US payroll data show that, in occupations highly exposed to AI, employment of workers aged 22 to 25 is about 19% below the level extrapolated from the growth rate of workers of the same age with low exposure; senior staff show no similar gap (Brynjolfsson, Chandar and Chen 2025, revised 2026). The two channels may run in opposite directions, and whether the skill-bias index B is positive or negative depends on which one dominates and cannot be settled in advance by industry. Existing research has not separated the two channels; fieldwork should measure them separately.</p></li>
+</ul>
+<p>Senior staff are promoted from junior staff. If junior hiring falls, the supply of senior staff will be insufficient some years later:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>E</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>ρ</mi><mo>⋅</mo><msub><mi>L</mi><mi>J</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></div>
+<p>τ is the number of years needed for promotion from junior to senior, and ρ is the promotion rate. This constraint applies only to industries with a promotion ladder. Current hiring at each level thus affects the industry's supply of senior staff some years later.</p>
+<p>The model for now adopts the simple proportional constraint above. This constraint also leaves room for policy intervention: if firms generally reduce recruitment for junior jobs, the industry will face a shortage of senior staff some years later, and support for junior recruitment and on-the-job training can ease this problem.</p>
+<h2>Appendix B: Time paths: the turning point and six types of path</h2>
+<p>The 2×2 classification itself does not change; what changes is an industry's position in it. In the early stage of an industry's use of AI, costs fall, demand increases and employment may rise; the market then approaches saturation, AI takes on more tasks, and the increase in demand is not enough to offset labour saving; after AI capability improves further, clients can do some of the work themselves, and another part of demand flows out of the industry. Analysing an industry therefore requires stating its current type and its direction of movement.</p>
+<p>Three parameters change over time:</p>
+<table>
+
+<thead>
+<tr>
+<th>Parameter</th>
+<th>How it changes</th>
+<th>Expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Degree of automation α<sub>k</sub>(t)</td>
+<td>An S-shaped curve, slow at first, then fast, then levelling off; the speed differs by level</td>
+<td>α<sub>k</sub>(t) = α<sub>k</sub><sup>max</sup> / (1 + e^(−λ(t−t₀)))</td>
+</tr>
+<tr>
+<td>Price elasticity of demand ε(t)</td>
+<td>The closer the market is to the demand ceiling, the less new demand a price cut brings</td>
+<td>ε falls as X(t) / X<sub>max</sub> rises</td>
+</tr>
+<tr>
+<td>Professional-service share σ(t)</td>
+<td>The stronger AI capability is, the more work clients can do themselves; it falls to σ<sub>min</sub> at the lowest</td>
+<td>σ(t) = σ<sub>min</sub> + (1 − σ<sub>min</sub>)·S(t), with S(t) decreasing from 1</td>
+</tr>
+</tbody>
+</table>
+<p>The turning point at which employment changes from increase to decrease: the deeper the use of AI, the higher the critical elasticity ε*; the closer the market is to saturation, the lower the actual elasticity ε. The time t̂ at which the two curves cross is the turning point:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>t</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>ε</mi><mo>*</mo></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>t</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow></semantics></math></div>
+<p>Employment increases before the turning point and falls after it, in an inverted U shape. Bessen (2019) observed this pattern in a study of the US textile, steel and automobile industries.</p>
+<p>Four directions of movement of an industry in the classification chart:</p>
+<ul>
+<li><p>Left: the market approaches saturation, AI takes on more tasks, and the increase in demand is not enough to offset labour saving.</p></li>
+<li><p>Down: AI capability improves to the point where clients can use it themselves.</p></li>
+<li><p>Right: new products appear, or the cost of serving a single client falls and clients formerly unprofitable to serve are brought into service.</p></li>
+<li><p>Up: regulation requires that licensed persons be responsible for certain work.</p></li>
+</ul>
+<p>A path is determined by three elements: the starting type; vertical movement (none, down with a floor, down without a floor); and horizontal movement (none, left, right). The table below gives six common types of path; the examples are all conjectures.</p>
+<table>
+
+<thead>
+<tr>
+<th>Path</th>
+<th>Course of movement</th>
+<th>Example</th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saturation type</td>
+<td>Expansion type → labour-saving type</td>
+<td>Traditional manufacturing (historically textiles and steel), medical imaging</td>
+<td>Leftward movement only</td>
+</tr>
+<tr>
+<td>Diversion-then-saturation type</td>
+<td>Expansion type → diversion type → double-contraction type</td>
+<td>Software development</td>
+<td>First down, then left, with no floor</td>
+</tr>
+<tr>
+<td>Institutional-floor type</td>
+<td>Labour-saving type → double-contraction type, stopping at the regulatory constraint</td>
+<td>Law firms, tax advice and filing</td>
+<td>Moves down and stops at the regulatory constraint</td>
+</tr>
+<tr>
+<td>Stationary type</td>
+<td>Always in the labour-saving type</td>
+<td>Customer service, manufacturing quality inspection</td>
+<td>No movement</td>
+</tr>
+<tr>
+<td>Straight-descent type</td>
+<td>Labour-saving type → double-contraction type, no floor</td>
+<td>Translation</td>
+<td>Same path as the institutional-floor type, but with no floor</td>
+</tr>
+<tr>
+<td>Threshold-lowering type</td>
+<td>Labour-saving type → expansion type</td>
+<td>Inclusive finance services</td>
+<td>Moves right</td>
+</tr>
+</tbody>
+</table>
+<p>For each industry, three results are ultimately given: the time path of total employment; the approximate time of the turning point and the time at which downward movement begins; and the structure of employment by level.</p>
+<h2>Appendix C: New work created by AI: estimation methods</h2>
+<p>New work means employment in occupations that did not previously exist. <a href="https://www.nber.org/papers/w30389">Autor et al. (2024)</a> found that in 2018 slightly more than 60% of US employment was concentrated in occupations that appeared only after 1940. Analysing only existing industries would miss work that has not yet appeared, and the conclusions would be systematically biased towards pessimism. There are two methods of estimating new work: extrapolating the total from the rate at which new work appeared historically (the aggregate method), or conjecturing one by one the new industries that may appear (the industry-by-industry method). Each method has its limitations, and the two need to be used together.</p>
+<p>The following types of growth are not counted as new work: growth from existing industries launching new products or reaching new clients is counted in X of the original industry; increased demand for existing occupations such as care and live experiences is 'more work' rather than new work; where a new form of content merely takes time from other entertainment, only the net increase is counted.</p>
+<p>Jobs formed when professional service providers develop AI products themselves are counted as new work. For example, after a law firm launches subscription-based AI tools, some staff move to product development and maintenance, and employment within the industry diverges: traditional legal service jobs decrease and product jobs increase. The scale of such jobs is limited by model capability and the scale of market demand.</p>
+<p>There are three measures of the scale of a new industry:</p>
+<table>
+
+<thead>
+<tr>
+<th>Measure</th>
+<th>Meaning</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Point-in-time scale S(t)</td>
+<td>Number of people doing this type of new work in a given year</td>
+<td>Driver quantity(t) × employment per unit(t)</td>
+</tr>
+<tr>
+<td>Cumulative creation C(T)</td>
+<td>Cumulative number of jobs added up to a given year</td>
+<td>Sum of jobs added in each year</td>
+</tr>
+<tr>
+<td>Cumulative person-years W(T)</td>
+<td>Cumulative employment provided up to a given year (persons × years)</td>
+<td>Sum of employment in each year</td>
+</tr>
+</tbody>
+</table>
+<p>For a new industry that grows continuously, the cumulative number of jobs created equals the number employed in the current year; for a new industry that first grows and then declines, the cumulative number of jobs created is far larger than the number ultimately retained. None of the three measures can show whether displaced workers have found new work; this question is discussed at the end of this appendix.</p>
+<p><strong>State of the data.</strong> On how the scale of a new occupation changes after it appears, the United States has usable basic data: Autor et al. link the occupational titles newly added in successive editions of the census occupational index to census microdata, so that the scale of employment can be tracked by the period in which an occupation appeared; according to their overview, in 2011–2023 about 18% of US employment was concentrated in occupations that appeared after 1970. But no year-by-year scale curves by occupation were seen in the public abstract; it is necessary to consult the figures and tables in the original paper or to calculate them from the microdata. China currently has no systematic statistics on the number of people in new occupations; what can be seen is only indirect indicators such as the number of vocational skill assessments taken, and most of the 'talent shortage' figures circulating online have no reliable source.</p>
+<h3>Aggregate method</h3>
+<p>The aggregate method relies on the rate at which new work appeared historically and then adjusts it for the characteristics of AI. <a href="https://www.philadelphiafed.org/-/media/frbp/assets/working-papers/2009/wp09-17.pdf">Lin (2011)</a> estimates that in 2000 about 5% of US workers were in newly appeared work. But part of this came from population ageing and income growth, such as new types of care work, and is unrelated to technology; AI affects only the part brought by technology. Autor et al. also find that technologies that augment people's ability to work promote the appearance of new work, and that technologies that directly substitute for people slow it. How much new work AI can create therefore depends on whether it is mainly used to augment or to substitute for human work.</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>S</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>E</mi></mfrac><mo>=</mo><msub><mi>κ</mi><mi>c</mi></msub><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>ω</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><msubsup><mi>r</mi><mi>k</mi><mtext mathvariant="normal">non</mtext></msubsup><mo>+</mo><msubsup><mi>r</mi><mi>k</mi><mtext mathvariant="normal">tech</mtext></msubsup><mo>⋅</mo><msub><mi>m</mi><mi>k</mi></msub><mo>⋅</mo><msub><mi mathvariant="normal">Λ</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>a</mi><mi>k</mi></msub><mspace width="0.167em"></mspace><msub><mi>β</mi><mi>a</mi></msub><mo>−</mo><msub><mi>d</mi><mi>k</mi></msub><mspace width="0.167em"></mspace><msub><mi>β</mi><mi>d</mi></msub></mrow></semantics></math></div>
+<table>
+
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ω<sub>k</sub></td>
+<td>Share of skill level k in total employment</td>
+</tr>
+<tr>
+<td>r<sub>k</sub><sup>non</sup></td>
+<td>Rate at which non-technological factors such as population ageing and income growth generate new work</td>
+</tr>
+<tr>
+<td>r<sub>k</sub><sup>tech</sup></td>
+<td>Rate at which technology generated new work historically; after 1980 new work appeared mainly in high-paid professional jobs, and next in low-paid service jobs</td>
+</tr>
+<tr>
+<td>m<sub>k</sub></td>
+<td>AI adjustment coefficient: greater than 1 means that AI promotes new work more than earlier technologies did</td>
+</tr>
+<tr>
+<td>a<sub>k</sub>、d<sub>k</sub></td>
+<td>Proportions in which AI is used for augmentation and for substitution at this level</td>
+</tr>
+<tr>
+<td>β<sub>a</sub>、β<sub>d</sub></td>
+<td>Strength with which augmenting technologies promote new work and substituting technologies suppress it</td>
+</tr>
+<tr>
+<td>Λ<sub>k</sub>(T)</td>
+<td>New work takes time from the appearance of a technology to becoming a formal occupation; by year T only part of it has appeared</td>
+</tr>
+<tr>
+<td>κ<sub>c</sub></td>
+<td>Differences in national measures: China's Occupational Classification Dictionary has three editions, 1999, 2015 and 2022, with new occupations announced in batches in between, which differs from how the US census identifies new occupations</td>
+</tr>
+</tbody>
+</table>
+<figure class="chart"><img src="img-en/image8.png" alt="Driver tree for the aggregate method: decomposition of the point-in-time scale of new work"><figcaption><b>Figure 8</b> Driver tree for the aggregate method: decomposition of the point-in-time scale of new work</figcaption></figure>
+<p>The coloured boxes in the figure are the steps at which AI has an effect. The aggregate method can estimate only the scale of employment S in a given year.</p>
+<h3>Industry-by-industry method</h3>
+<p>The industry-by-industry method lists new industries of which there are already signs, and expresses employment in each as the product of a driver quantity and employment per unit. For example, employment in robot maintenance equals the stock of robots multiplied by the maintenance staff needed per robot. The list below is conjectural, and the scales have not yet been estimated.</p>
+<table>
+
+<thead>
+<tr>
+<th>Candidate new industry</th>
+<th>Employment = driver quantity × employment per unit</th>
+<th>Time pattern</th>
+<th>Main skill level</th>
+<th>Overlap with existing industries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Construction of computing infrastructure</td>
+<td>New computing investment × construction workers needed per unit of investment</td>
+<td>Construction-peak type</td>
+<td>Low and middle skill</td>
+<td>Overlaps with construction; only the increment is counted</td>
+</tr>
+<tr>
+<td>Operation and maintenance of computing infrastructure</td>
+<td>Cumulative installed capacity × operation and maintenance staff needed per unit of installed capacity</td>
+<td>Sustained S-shaped type</td>
+<td>Middle skill</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Data and model training services</td>
+<td>Training demand × share of human-produced data × staff needed per unit of data</td>
+<td>Hump-shaped type</td>
+<td>From low skill to expert</td>
+<td>None</td>
+</tr>
+<tr>
+<td>AI system integration and deployment</td>
+<td>Number of firms adopting AI × staff needed for deployment per firm × (1 − degree of automation of deployment tools)</td>
+<td>Hump-shaped type</td>
+<td>Expert level</td>
+<td>Overlaps with IT services</td>
+</tr>
+<tr>
+<td>AI auditing, evaluation and compliance</td>
+<td>Number of regulated AI applications × intensity of review required by regulation × staff needed per review</td>
+<td>Sustained S-shaped type</td>
+<td>Expert level</td>
+<td>Overlaps with auditing and legal services</td>
+</tr>
+<tr>
+<td>AI safety and content authentication</td>
+<td>Number of risk incidents × platform review requirements × staff needed per incident</td>
+<td>Sustained S-shaped type</td>
+<td>Middle skill</td>
+<td>Overlaps with content moderation</td>
+</tr>
+<tr>
+<td>Personalised education and health management</td>
+<td>Number of people newly covered × staff needed per person (after human–AI collaboration)</td>
+<td>Sustained S-shaped type</td>
+<td>Skill-compressing type</td>
+<td>Overlaps with the widening of service coverage in education and health care; duplication must be removed</td>
+</tr>
+<tr>
+<td>Robot deployment and maintenance</td>
+<td>Stock of robots × staff needed for maintenance per robot + number added × staff needed for deployment per robot</td>
+<td>Sustained S-shaped type</td>
+<td>Middle skill</td>
+<td>Overlaps with equipment repair</td>
+</tr>
+<tr>
+<td>New industries driven by scientific research</td>
+<td>Number of new products in development × success rate × employment generated by each product brought to market</td>
+<td>Lagged-growth type</td>
+<td>Two ends: experts and production workers</td>
+<td>None</td>
+</tr>
+<tr>
+<td>New types of interactive content</td>
+<td>Added user time × staff needed per unit of time</td>
+<td>Net-zero type</td>
+<td>Two ends</td>
+<td>Shares the 24 hours with the existing entertainment industry</td>
+</tr>
+</tbody>
+</table>
+<figure class="chart"><img src="img-en/image9.png" alt="Five time patterns of employment in candidate new industries: schematic"><figcaption><b>Figure 9</b> Five time patterns of employment in candidate new industries: schematic</figcaption></figure>
+<p>The curves show only the shape of change and do not represent estimates. For industries that first grow and then decline, looking only at the scale in the peak year would mistake short-term employment for long-term employment.</p>
+<h3>Combining the two methods, and where displaced workers go</h3>
+<p>The aggregate method estimates the overall scale of new work; the industry-by-industry method shows the specific composition of new work and the order in which it appears. The difference between the two is new work that cannot yet be foreseen. The procedure is as follows:</p>
+<ol type="1">
+<li><p>The two methods are compared only on the point-in-time scale S, and for the same year and the same skill level.</p></li>
+<li><p>The aggregate method governs the overall scale; the industry-by-industry method governs the industry composition and the order in time.</p></li>
+<li><p>The estimate from the aggregate method minus the estimate from the industry-by-industry method after duplication is removed is the new work that cannot yet be foreseen, which is allocated, following the historical pattern, to the two ends of high-paid professional jobs and low-paid service jobs.</p></li>
+<li><p>If the foreseeable part is close to or even exceeds the total, one should first check whether the industry-by-industry method has treated the scale in the peak year as the long-term scale and whether there is double counting, and only then consider whether AI creates new work faster than in the past. Historically, most new work was hard to foresee before it appeared.</p></li>
+</ol>
+<p>A sufficient total of new work does not mean that all displaced workers can find new work. For example, a junior lawyer displaced by AI can hardly move into the operation and maintenance of computing centres. Let R<sub>k</sub> denote the displaced jobs at skill level k, N<sub>j</sub> the new-work jobs at skill level j, and T<sub>kj</sub> the feasibility of moving from k to j, which depends on the skill gap between the two types of work, the time needed for retraining and the place of work:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mo>≤</mo><msub><mi>T</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>R</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>A</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mo>≤</mo><msub><mi>N</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>U</mi><mi>k</mi></msub><mo>=</mo><msub><mi>R</mi><mi>k</mi></msub><mo>−</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>A</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></mrow></semantics></math></div>
+<p>A<sub>kj</sub> is the number of people who move from level k to level j, and U<sub>k</sub> is the number at level k who have not found new work. Because new work is concentrated at the high-paid and low-paid ends, while displaced workers are mostly junior staff, a large number of people will still find it hard to change jobs even if total new work exceeds the number of displaced jobs.</p>
+<h2>Appendix D: Special circumstances of industries and the corresponding model parameters</h2>
+<p>When applying the model to an industry, first check the table below to see whether any of the following circumstances exist in that industry, and then adjust the corresponding parameters.</p>
+<table>
+
+<thead>
+<tr>
+<th>Circumstance</th>
+<th>Meaning</th>
+<th>Corresponding parameter</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Derived demand</td>
+<td>The work accounts for only a small part of the cost of the final product. When customer service costs fall, telecom plans will hardly be cut in price, and the number of users will not increase as a result</td>
+<td>ε</td>
+<td>Customer service, back office, quality inspection</td>
+</tr>
+<tr>
+<td>Demand ceiling</td>
+<td>Time, physiology or regulation limits demand, and price cuts cannot bring more demand</td>
+<td>X<sub>max</sub></td>
+<td>Video, games, catering, statutory audit</td>
+</tr>
+<tr>
+<td>Supply constraint</td>
+<td>Prices are set by the government, patients have to queue, and the volume of services depends on hospitals' capacity to see patients</td>
+<td>X</td>
+<td>Medical imaging, primary care</td>
+</tr>
+<tr>
+<td>Widening of service coverage</td>
+<td>The cost of serving a single client falls, and clients formerly unprofitable to serve can also be served</td>
+<td>X</td>
+<td>Inclusive finance services, wealth management</td>
+</tr>
+<tr>
+<td>New products and time lags</td>
+<td>AI brings new products, but it takes many years for them to turn into employment, and in the meantime factors such as the financing environment will interfere</td>
+<td>X<sub>max</sub>、ν</td>
+<td>Biopharmaceutical R&amp;D</td>
+</tr>
+<tr>
+<td>Billing by the hour</td>
+<td>A law firm that uses AI to compress 10 hours of work into 3 hours can charge for only 3 hours, so it has insufficient incentive to adopt AI; only after a change to billing by the matter do the costs saved turn into profit</td>
+<td>α、φ</td>
+<td>Law firms, IT outsourcing billed by the person-day</td>
+</tr>
+<tr>
+<td>Clients doing the work themselves</td>
+<td>Clients do the work themselves with AI and no longer engage professional service providers (see Sections 5 and 6)</td>
+<td>σ</td>
+<td>Law firms, translation, software, design</td>
+</tr>
+</tbody>
+</table>
+
+</article></body></html>

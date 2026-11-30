@@ -1,0 +1,1039 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="aigora-lang" content="self"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 对就业的影响：研究模型</title><style>:root{--bg:#fbfaf8;--fg:#1c1b19;--mut:#5f5d58;--line:#e2ded7;--card:#fff;--band:#f1ece3;
+--keep:#2f6b46;--drop:#8a857c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#17181a;--fg:#eceae6;--mut:#a7a39c;--line:#32343a;--card:#1e2023;--band:#26282c;
+--keep:#7fc49a;--drop:#8f8a81}}
+:root[data-theme="dark"]{--bg:#17181a;--fg:#eceae6;--mut:#a7a39c;--line:#32343a;
+--card:#1e2023;--band:#26282c;--keep:#7fc49a;--drop:#8f8a81}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+font-size:17px;line-height:1.95}
+.wrap{max-width:900px;margin:0 auto;padding:52px 18px 110px}
+h1{font-size:31px;line-height:1.38;margin:0 0 6px;font-weight:600;letter-spacing:.01em}
+.byline{color:var(--mut);font-size:14.5px;margin:0 0 34px}
+h2{font-size:22px;margin:56px 0 14px;font-weight:600}
+h3{font-size:18px;margin:34px 0 10px;font-weight:600;color:var(--mut)}
+p{margin:0 0 17px}
+.lead{font-size:19px;line-height:1.9;padding:18px 20px;background:var(--card);
+border:1px solid var(--line);border-left:3px solid #7a4b8f;border-radius:4px;margin-bottom:12px}
+b{font-weight:600}
+figure.chart{margin:22px 0 10px;background:var(--card);border:1px solid var(--line);
+border-radius:8px;padding:16px 14px 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two figure.chart{margin:16px 0 6px}
+.stack figure.chart{margin:14px 0}
+.grid{display:grid;gap:13px;grid-template-columns:repeat(auto-fill,minmax(246px,1fr));margin:20px 0 10px}
+.cell{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 9px 3px}
+figcaption{font-size:13.5px;line-height:1.5;padding:0 4px 3px}
+figcaption .sub{display:block;color:var(--mut);font-size:11.5px}
+svg.fig,svg.panel{display:block;width:100%;height:auto;overflow:visible}
+.band{fill:var(--band)}
+.zero{stroke:var(--line);stroke-width:1.2}
+line.grid{stroke:var(--line);stroke-width:.7}
+text{font-family:-apple-system,"PingFang SC",sans-serif;fill:var(--fg)}
+.tick{font-size:11px;fill:var(--mut)}
+.ta-end{text-anchor:end}.ta-mid{text-anchor:middle}
+.axlab{font-size:12.5px;fill:var(--mut)}
+.rowlab{font-size:14px}
+.tiny{font-size:10.5px;fill:var(--mut)}
+.val{font-size:12.5px;font-variant-numeric:tabular-nums}
+.dlab{font-size:12.5px}
+.ptlab{font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:20px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mut);font-weight:600}
+td.keep{color:var(--keep);font-weight:600;white-space:nowrap}
+td.drop{color:var(--drop);white-space:nowrap}
+.excl td:first-child{white-space:nowrap;font-weight:600}
+.notes{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
+font-size:13.5px;line-height:1.8;color:var(--mut)}
+.notes h2{font-size:17px;margin:0 0 12px;color:var(--fg)}
+.notes code{font-size:12px}
+.notes ol{padding-left:22px}
+@media(max-width:620px){.wrap{padding:30px 16px 70px}h1{font-size:25px}body{font-size:16.5px}
+.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+.cmp td.q{color:var(--mut);font-size:13.5px}
+.cmp td:first-child{white-space:nowrap;font-weight:600}
+td.bad{color:#9a3b2f;font-weight:600;white-space:nowrap;text-align:center}
+.cmp td.keep{text-align:center}
+.mcell{font-size:15px;font-weight:600}
+.mside{font-size:12px;fill:var(--mut)}
+.mnote{font-size:12px;fill:var(--mut)}
+/* 九行对照 */
+.tag{font-size:13px;color:var(--mut);margin:14px 0 6px}
+.mimg{border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.mimg img{display:block;width:100%;height:auto}
+.pair{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:start}
+@media (max-width:720px){.pair{grid-template-columns:1fr}}
+
+figcaption{font-size:13px;line-height:1.7;color:var(--mut);margin-top:6px} img{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:18px 0;text-align:center;font-size:1.08em} .lang{text-align:right;font-size:14px;margin:0 0 18px} .lang a{color:inherit;margin-left:14px} li>p{margin:0 0 8px} strong{font-weight:600}
+@media(max-width:720px){table{display:block;overflow-x:auto}th,td{min-width:84px}}
+</style></head><body><article class="wrap"><p class="lang"><b>中文</b><a href="en.html">English</a></p>
+<h1>AI 对就业的影响：研究模型</h1>
+<p class="byline">AIgora Society　2026 年 11 月 27 日</p>
+<p class="byline"><a href="../ai-employment/">用美国公开数据检验这个模型的研究报告</a></p>
+<p>本文给出一个分析人工智能（AI）对各行业就业影响的研究模型，回答两个问题：AI 应用后，一个行业的就业总量会增加还是减少；就业减少集中在哪些人群。模型把行业就业分解为三个因素的乘积，分别分析 AI 对每个因素的影响；AI 创造的新工作单独估计。</p>
+<h2>一、研究框架</h2>
+<p>一个行业的就业人数，可以分解为三个因素的乘积：市场对这类服务的需求总量、其中由专业服务机构完成的比例，以及每单位产出所需的劳动投入。AI 会同时影响这三个因素。单位产出所需的劳动投入必然下降；需求总量能否扩张、客户是否会借助 AI 自行完成原本委托专业机构的工作，则因行业而异。此外，AI 还会创造此前不存在的新职业，这部分单独估计。</p>
+<p>在此基础上，模型从三个方面分析结果：</p>
+<ul>
+<li><p><strong>就业总量的方向</strong>：就业增加还是减少，取决于需求能否扩张、客户是否转为自行完成。</p></li>
+<li><p><strong>就业结构</strong>：减少的岗位集中在哪个层级。以律所为例，被 AI 替代的主要是初级律师的工作，合伙人受影响较小。</p></li>
+<li><p><strong>时间路径</strong>：同一行业在 AI 应用初期可能就业增加，应用深化后可能转为减少。</p></li>
+</ul>
+<p>第七节把这三个方面整合为每个行业的两张图，第八节据此逐一分析本研究涉及的九个行业。</p>
+<figure class="chart"><img src="img/image1.png" alt="研究框架 · 四个组成部分与三种读法"><figcaption><b>图 1</b>　研究框架 · 四个组成部分与三种读法</figcaption></figure>
+<p>图中彩色框为构成就业的三个因素，虚线框为单独估计的新工作，中间一行为分析结果的三个方面。</p>
+<p>第二节给出分解公式。第三至第六节依次分析三个因素，其中专业服务占比分为两节：第五节讨论客户在什么条件下能够自行完成原本委托专业机构的工作，第六节讨论在这种情况下专业服务机构还能保留多少业务。第七节给出核心框架，第八节分析九个行业的演变路径，第九节分析 AI 创造的新工作，第十节说明模型的若干设定和尚待研究的问题，第十一节梳理相关研究。公式推导见附录。</p>
+<h2>二、就业的基本分解</h2>
+<p>一个行业的就业人数 L，等于市场需求规模 X、专业服务占比 σ 与单位产出劳动投入 ℓ 三者的乘积，再加上 AI 创造的新工作 ν。举例而言：若一年有 100 万份合同需要起草，其中 60% 委托律所完成，每名律师一年可起草 100 份，则这项业务对应 6000 个律师岗位。AI 应用后，这三个因素都会发生变化。</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>X</mi><mo>⋅</mo><mi>σ</mi><mo>⋅</mo><mi>ℓ</mi><mo>+</mo><mi>ν</mi></mrow></semantics></math></div>
+<table>
+
+<thead>
+<tr>
+<th>符号</th>
+<th>名称</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L</td>
+<td>就业</td>
+<td>该行业的就业人数</td>
+</tr>
+<tr>
+<td>X</td>
+<td>市场需求规模</td>
+<td>市场对这类服务的需求总量，不论由谁完成</td>
+</tr>
+<tr>
+<td>σ</td>
+<td>专业服务占比</td>
+<td>需求中由专业服务机构完成的比例，其余由客户自行完成</td>
+</tr>
+<tr>
+<td>ℓ</td>
+<td>单位产出劳动投入</td>
+<td>完成一单位产出所需的劳动人数</td>
+</tr>
+<tr>
+<td>ν</td>
+<td>新工作</td>
+<td>AI 创造的、此前不存在的职业</td>
+</tr>
+</tbody>
+</table>
+<p>三个因素由不同主体决定，AI 对它们的影响方向也不同：</p>
+<table>
+
+<thead>
+<tr>
+<th>因素</th>
+<th>决定主体</th>
+<th>AI 的影响方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ℓ</td>
+<td>企业的生产组织方式</td>
+<td>下降</td>
+</tr>
+<tr>
+<td>X</td>
+<td>市场需求</td>
+<td>多数情况下上升，但可能受需求上限约束</td>
+</tr>
+<tr>
+<td>σ</td>
+<td>客户的选择与监管规定</td>
+<td>客户能够自行完成时下降</td>
+</tr>
+</tbody>
+</table>
+<p>就业的变化率近似等于三个因素变化率之和。由于 ℓ 必然下降，律所、软件企业等行业能否维持就业，取决于需求扩张能否抵消 ℓ 和 σ 的下降。</p>
+<p>客户借助工具自行完成原先委托给专业机构的工作，并非 AI 带来的新现象。洗衣机、家用缝纫机、个人电脑和报税软件，都让家庭能够自行完成一部分原先向服务业购买的工作。Gershuny（1978）将这种变化称为自助服务经济。工厂中的自动化设备只能由生产者使用，因此研究工业自动化时只需考虑 X 和 ℓ。AI 的不同之处在于，同一种工具既可由专业机构使用，也可由客户直接使用，而且它替代的是法律、翻译、软件等知识服务。因此，模型需要加入 σ。过去的自助服务替代，也为第六节的金额门槛机制提供了可先行检验的历史案例：例如，报税软件普及后，个人委托他人报税的比例是否会按应纳税额分档变化。</p>
+<h2>三、单位产出劳动投入 ℓ</h2>
+<p>一项工作由多项任务组成。AI 通过两种方式减少劳动投入：直接承担部分任务，以及提高人员完成其余任务的效率。例如，起草一份合同原需 10 小时，若 AI 承担其中 7 小时的任务，律师借助 AI 完成其余 3 小时任务的效率提高 20%，所需时间降至 2.5 小时，则每份合同所需的劳动投入降至原来的四分之一。</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><mi>g</mi></mfrac></mrow></semantics></math></div>
+<p>劳动投入下降使服务成本下降，但成本降幅小于劳动投入的降幅，因为成本中还包括场地、设备等非人工成本，使用 AI 本身也有费用。成本下降后，服务机构可能将部分节省让利于客户，也可能全部转为利润：</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msub><mi>s</mi><mi>L</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo>+</mo><mi>α</mi><mi>κ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>s</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></div>
+<p>公式中各变量均以 AI 应用前的水平为 1。</p>
+<table>
+
+<thead>
+<tr>
+<th>符号</th>
+<th>名称</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>α</td>
+<td>自动化程度</td>
+<td>AI 能够独立完成的任务占比</td>
+</tr>
+<tr>
+<td>g</td>
+<td>辅助生产率</td>
+<td>人员借助 AI 完成其余任务的效率倍数</td>
+</tr>
+<tr>
+<td>s<sub>L</sub></td>
+<td>人工成本占比</td>
+<td>人工成本占单位成本的比例，其余为材料、场地、设备等</td>
+</tr>
+<tr>
+<td>κ</td>
+<td>AI 相对成本</td>
+<td>由 AI 完成一项任务的全部成本与人工成本之比，包括人工审核与返工</td>
+</tr>
+<tr>
+<td>c</td>
+<td>单位成本</td>
+<td>服务机构完成一单位产出的成本</td>
+</tr>
+<tr>
+<td>φ</td>
+<td>成本传导率</td>
+<td>成本下降中以降价形式传导给客户的比例</td>
+</tr>
+<tr>
+<td>p<sub>F</sub></td>
+<td>服务价格</td>
+<td>客户向专业服务机构支付的价格</td>
+</tr>
+</tbody>
+</table>
+<p>ℓ 只反映单位产出节省了多少劳动。节省的劳动能否因需求增加而重新被吸纳，在第四节讨论。</p>
+<h2>四、市场需求规模 X</h2>
+<p>价格下降通常会带来需求增加。如果需求增加足够多，即使单位产出所需劳动减少，就业总量仍可能上升。美国纺织业机械化之后，就业在很长时期内持续增加，直到布匹需求趋于饱和才转为下降（Bessen 2019）。反之，如果需求已接近饱和，降价无法带来更多销量，节省下来的劳动就不会被重新吸纳。</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>P</mi><mrow><mi>−</mi><mi>ε</mi></mrow></msup><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>X</mi><mi mathvariant="normal">max</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<ul>
+<li><p>P 是客户完成一单位需求的平均成本，包括委托专业服务机构支付的价格 p<sub>F</sub> 和自行完成的成本 p<sub>A</sub>（见第五节）：P = σ·p<sub>F</sub> + (1−σ)·p<sub>A</sub>。</p></li>
+<li><p>ε 是需求价格弹性，即平均成本下降 1% 时需求总量增加的百分比。</p></li>
+<li><p>X<sub>max</sub> 是需求上限，即由价格以外因素决定的需求最高水平。</p></li>
+</ul>
+<p>客户自行完成与委托专业机构完成的结果质量不同，P 应按质量调整。这需要建立质量与付费意愿之间的关系，即客户愿意为更高的质量多付多少钱，目前尚未确定具体形式。</p>
+<p>需求弹性需要达到多大，才能完全抵消劳动投入的下降？这个最低值称为临界弹性 ε*：</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ε</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>p</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow></semantics></math></div>
+<p>AI 应用越深，ε* 越高。原因在于劳动投入可以大幅下降，但场地、设备等非人工成本仍然存在，价格降幅有限，需求必须增加更多才能抵消劳动节省。下表取 φ = 1、g = 1.2、κ = 0.1，数值仅作演示：</p>
+<table>
+
+<thead>
+<tr>
+<th>人工成本占比 s<sub>L</sub></th>
+<th>自动化程度 α</th>
+<th>价格降幅</th>
+<th>临界弹性 ε*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.6</td>
+<td>0.3</td>
+<td>−23%</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>0.7</td>
+<td>−41%</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>0.95</td>
+<td>−52%</td>
+<td>4.4</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>0.7</td>
+<td>−61%</td>
+<td>1.5</td>
+</tr>
+</tbody>
+</table>
+<p>最后一行显示，人工成本占比越高，价格降幅越大，需求越可能扩张，就业也越容易维持。因此人工成本占比高的服务业，比人工成本占比低的制造业更有可能通过需求扩张维持就业。</p>
+<p>需求上限的来源有四类：</p>
+<table>
+
+<thead>
+<tr>
+<th>来源</th>
+<th>例子</th>
+<th>降价无效的原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间</td>
+<td>视频、游戏、网络文学、社交媒体</td>
+<td>每人每天只有 24 小时</td>
+</tr>
+<tr>
+<td>生理</td>
+<td>餐饮、理发、医疗</td>
+<td>受个人生理需要限制</td>
+</tr>
+<tr>
+<td>法规</td>
+<td>法定审计</td>
+<td>需求数量由法规规定</td>
+</tr>
+<tr>
+<td>无明显上限</td>
+<td>软件、数据分析</td>
+<td>成本越低，值得开展的项目越多</td>
+</tr>
+</tbody>
+</table>
+<p>需要注意两点。第一，上限约束的是数量，不一定约束价值。人们每天观看视频的时间难以继续增加，但单位时间内容的质量和价值仍可提高。第二，24 小时由所有娱乐和内容行业共享，某一行业观看时长的增加往往来自其他行业的减少，总时长并未增加。</p>
+<p>因此，对视频等受时间约束的行业，需求规模应写成两个量的乘积：</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>H</mi><mo>⋅</mo><mi>v</mi></mrow></semantics></math></div>
+<p>H 为用户总时长，v 为单位时长的支付价值。当观看时长接近上限时，H 基本不再增长，需求规模的变化主要取决于 v。</p>
+<p>需求扩张有三种来源：</p>
+<table>
+
+<thead>
+<tr>
+<th>来源</th>
+<th>例子</th>
+<th>对应模型中的变量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现有客户因价格下降而增加需求</td>
+<td>软件开发</td>
+<td>由 ε 决定</td>
+</tr>
+<tr>
+<td>服务单个客户的成本下降，原先无利可图的客户被纳入服务</td>
+<td>金融普惠服务</td>
+<td>服务覆盖范围扩大</td>
+</tr>
+<tr>
+<td>AI 使此前无法提供的产品成为可能</td>
+<td>生物制药研发</td>
+<td>X<sub>max</sub> 提高</td>
+</tr>
+</tbody>
+</table>
+<h2>五、客户能否自行完成：专业服务被替代的条件</h2>
+<p>过去起草一份租房合同，许多人会委托律师；现在不少人借助 AI 即可自行完成。这种情况下，原本由专业服务机构承担的需求转由客户自行完成。但并非所有行业都会出现这种情况：个人无法借助 AI 自行完成 CT 检查，企业也不能自行出具法定审计报告。本节只讨论客户能否自行完成；在客户能够自行完成的行业中，专业服务机构还能保留多少业务，在第六节讨论。</p>
+<p>客户自行完成需要同时满足四个条件：</p>
+<table>
+
+<thead>
+<tr>
+<th>条件</th>
+<th>含义</th>
+<th>不满足的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技术条件</td>
+<td>AI 能将工作完成到客户可接受的水平</td>
+<td>复杂的并购方案</td>
+</tr>
+<tr>
+<td>交付条件</td>
+<td>产出是文件或信息，不需要实物交付或现场服务</td>
+<td>制造业质检、医学影像检查</td>
+</tr>
+<tr>
+<td>制度条件</td>
+<td>法律没有规定必须由持证人员完成</td>
+<td>法定审计、出庭辩护</td>
+</tr>
+<tr>
+<td>使用条件</td>
+<td>客户本身可以使用 AI，而非仅由服务机构使用</td>
+<td>客服：客户面对的是企业部署的 AI 系统</td>
+</tr>
+</tbody>
+</table>
+<p>各行业的情况：</p>
+<table>
+
+<thead>
+<tr>
+<th>行业</th>
+<th>客户能否自行完成</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>律所</td>
+<td>小额事务可以</td>
+<td>简单合同和常见法律问题，客户可借助 AI 处理</td>
+</tr>
+<tr>
+<td>翻译</td>
+<td>可以</td>
+<td>日常文件客户可自行翻译</td>
+</tr>
+<tr>
+<td>软件开发</td>
+<td>简单需求可以</td>
+<td>不具备编程能力的人也能借助 AI 编写小型程序</td>
+</tr>
+<tr>
+<td>广告与内容设计</td>
+<td>日常素材可以</td>
+<td>海报、标志等客户可自行生成</td>
+</tr>
+<tr>
+<td>客服</td>
+<td>不能</td>
+<td>AI 由企业自行部署，计入自动化程度 α</td>
+</tr>
+<tr>
+<td>制造业质检</td>
+<td>不能</td>
+<td>需要在生产线上检查实物</td>
+</tr>
+<tr>
+<td>医学影像</td>
+<td>不能</td>
+<td>需要医院设备，诊断由医生负责</td>
+</tr>
+<tr>
+<td>审计</td>
+<td>不能</td>
+<td>法定审计报告必须由注册会计师出具</td>
+</tr>
+</tbody>
+</table>
+<p>客户能够自行完成的行业位于第七节 2×2 分类的下行，不能自行完成的位于上行。AI 能力提高后，原本无法自行完成的工作可能变得可以自行完成；法律修订后，原本必须由持证人员完成的工作可能放开，也可能收紧。因此行业会在上下两行之间移动。</p>
+<h2>六、专业服务占比 σ 的决定</h2>
+<p>客户在每项事务上都会比较两种选择的成本与收益：委托律师需要支付费用，并花费时间沟通和等待；借助 AI 自行处理，几分钟即可完成。只有当律师能提供的额外价值超过这些成本时，客户才会委托律师。对于金额数千元的租房合同，律师的额外价值有限；对于金额数亿元的并购交易，律师需要签字并承担法律责任，客户不会自行处理。因此客户自行完成的主要是小额事务，大额事务仍由律所承担。</p>
+<p>专业服务机构相对于客户自行完成所提供的额外价值记为 D，分为两部分：</p>
+<ul>
+<li><p><strong>质量差距 D<sub>q</sub></strong>：专业人员在准确性、完整性、判断力上相对于客户借助 AI 自行完成的优势。AI 能力越强，这一差距越小。</p></li>
+<li><p><strong>制度差距 D<sub>i</sub></strong>：AI 在制度上无法提供的内容，包括承担法律责任，签字、盖章、出庭、出具意见等只有持证人员才能从事的行为，以及法院和监管机构认可的信用背书。这部分不随 AI 能力变化，只随法律和监管规定变化。</p></li>
+</ul>
+<p>记事务的金额或风险为 V，服务收费为 f(V)，委托专业机构的交易成本（寻找、沟通、等待）为 T，客户自行完成的成本为 p<sub>A</sub>。客户委托专业机构的条件是：</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>D</mi><mi>q</mi></msub><mo>&gt;</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>T</mi><mo>−</mo><msub><mi>p</mi><mi>A</mi></msub></mrow></semantics></math></div>
+<p>制度差距随金额增加而增大，交易成本则大致固定，因此存在一个金额门槛 V*：低于门槛的事务由客户自行完成，高于门槛的委托专业机构。σ 即门槛以上事务所占的比例。AI 能力越强，质量差距越小，门槛越高，σ 越低。</p>
+<p>降价并不能留住小额事务。小额事务本身收费不高，客户放弃委托主要是因为交易成本，以及自行完成所需时间很短，价格的影响不大。大额事务受制度差距保护，服务机构也没有降价压力，节省的人工成本主要转为利润。因此在律所这类专业服务中，σ 主要由金额门槛决定，价格的作用有限。</p>
+<p>归根结底，律所这类行业的就业取决于大额事务的数量和金额。部分客户会先咨询 AI，发现问题严重后再委托律师；如果这种情况使大额事务的数量或金额增加，律所就业可能不降反升。因此估计 σ 时，应按事务金额加权，而不只是按事务件数计算。</p>
+<p>监管约束直接影响就业。哪些事务必须由持证人员完成、由谁承担责任，决定了 σ 的下限，也就决定了这类行业就业的下限。放宽监管会降低下限，收紧监管会提高下限，因此监管设计本身是影响就业的政策变量。</p>
+<p>σ 的下限取决于专业服务机构主要依靠哪一类差距保留客户：</p>
+<table>
+
+<thead>
+<tr>
+<th>类型</th>
+<th>专业服务机构保留客户的依据</th>
+<th>门槛的变化</th>
+<th>下限 σ<sub>min</sub></th>
+<th>典型行业</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>制度门槛型</td>
+<td>执业资格、签字担责等监管对就业替代的约束，以及垄断地位或行业地位形成的门槛</td>
+<td>上升到一定水平后停止，只随监管或市场格局变化</td>
+<td>明显大于 0</td>
+<td>律所、管理咨询、税务咨询与申报、工程设计、投行保荐、资产评估</td>
+</tr>
+<tr>
+<td>能力前沿型</td>
+<td>复杂度、判断力、审美</td>
+<td>随 AI 能力提高持续上升</td>
+<td>接近 0</td>
+<td>翻译、软件开发、广告与内容设计</td>
+</tr>
+</tbody>
+</table>
+<p>管理咨询与律所类似：它的门槛主要来自头部机构的垄断地位和行业声誉，而不是法定执业资格，但对就业的保护作用相同。</p>
+<p>对制度门槛型行业，可以估计出一个下限，关键在于监管是否变化；对能力前沿型行业，不存在稳定的下限，只能按 AI 进步速度给出不同情景。</p>
+<p>客户自行完成的工作，不一定由客户本人完成。企业客户不再委托律所以后，往往由企业自己的法务人员起草合同，只是改用了 AI。这部分工作从专业服务行业转入客户企业：按行业统计，律所就业下降；按职业统计，法律从业人员不一定减少。模型按行业计算，行业就业仍按 L = X·σ·ℓ + ν 计算；σ 下降引起的客户内部用工记为 L<sub>c</sub>，在行业之外单独估计。L<sub>c</sub> 不计入新工作 ν，因为法务、合规审核等岗位原已存在；只有客户内部新设、且属于此前不存在的职业的岗位，例如 AI 应用开发，才计入 ν。回答就业减少集中于哪些人群时，应将 L<sub>c</sub> 加回相应的职业和层级。</p>
+<h2>七、核心框架：每个行业的两张图</h2>
+<p>前六节分别分析了三个因素。综合分析一个行业，可以用两张图表示。</p>
+<p>第一张是 2×2 分类图，表示行业当前所属的类型及其变化方向。横轴表示需求扩张能否抵消劳动投入的下降，纵轴表示客户能否自行完成原本委托专业机构的工作。左上格是起点：任何行业应用 AI，首先表现为劳动投入的节省。向右移动一格，表示需求扩张开始发挥作用；向下移动一格，表示客户开始自行完成部分工作。</p>
+<table>
+
+<thead>
+<tr>
+<th>类型</th>
+<th>位置</th>
+<th>含义</th>
+<th>就业总量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>劳动节约型（起点）</td>
+<td>左上</td>
+<td>客户仍委托专业机构，但需求不因此增加</td>
+<td>随单位产出劳动投入逐步下降</td>
+</tr>
+<tr>
+<td>扩张型</td>
+<td>右上</td>
+<td>客户仍委托专业机构，且因价格下降、效率提高，需求大幅增加</td>
+<td>增加</td>
+</tr>
+<tr>
+<td>双重收缩型</td>
+<td>左下</td>
+<td>需求没有增加，部分业务还转由客户自行完成</td>
+<td>下降最快</td>
+</tr>
+<tr>
+<td>分流型</td>
+<td>右下</td>
+<td>需求大幅增加，但简单业务转由客户自行完成</td>
+<td>达到峰值或保持平稳</td>
+</tr>
+</tbody>
+</table>
+<p>第二张是就业曲线，表示就业总量的变化以及受影响的人群。实线为总就业，短划线为初级人员，点线为资深人员，灰色虚线为当前就业水平。曲线上方的阶段编号与分类图中的编号一一对应，行业处于哪一类型，曲线就呈现该类型的走势。</p>
+<p>行业在分类图中有四种移动方向：向左，表示需求趋于饱和，需求增加已不足以抵消劳动节省；向下，表示 AI 能力提高到客户可以自行使用的程度；向右，表示出现新产品或此前无利可图的新客户；向上，表示监管要求某些工作必须由持证人员负责。下图以软件开发和律所为例展示分类图。</p>
+<figure class="chart"><img src="img/image2.png" alt="2×2 分类 · 软件开发与律所的演示轨迹"><figcaption><b>图 2</b>　2×2 分类 · 软件开发与律所的演示轨迹</figcaption></figure>
+<p>软件开发从扩张型先向下、再向左移动，没有下限；律所从劳动节约型向下移动，在监管约束处停止。第八节按同样的方法逐一分析本研究涉及的行业，第九节分析 AI 创造的新工作。公式推导见附录。</p>
+<h2>八、九个行业的演变路径</h2>
+<p>本研究涉及的九个行业，按最可能的演变路径分为四组。每个行业一行：左侧为分类图，右侧为就业曲线。图中路径和曲线均为依据前述分析得出的假设，数值仅用于说明变化形态，不是预测。</p>
+<h3>第一组：需求扩张型行业</h3>
+<figure class="chart"><img src="img/image3.png" alt="第一组 · 生物制药研发、医学影像、金融普惠服务（假设值）"><figcaption><b>图 3</b>　第一组 · 生物制药研发、医学影像、金融普惠服务（假设值）</figcaption></figure>
+<ul>
+<li><p><strong>生物制药研发</strong>：AI 帮助研究人员更快地筛选分子、预测蛋白结构，可开展的项目增加，药企扩大招聘，资深研究人员受益最多。市场终将趋于饱和（虚线箭头），但只要新药持续推出，转折点就会不断推迟。</p></li>
+<li><p><strong>医学影像</strong>：医生读片效率提高，原本因排队无法检查的患者得以完成检查，医院就业先增加。积压的检查需求消化之后，需求达到峰值，就业开始回落，初级技师最先受到影响。</p></li>
+<li><p><strong>金融普惠服务</strong>：AI 降低了审核小额贷款的成本，银行开始向原先无利可图的小微商户提供贷款。初期信贷人员略有减少，客户规模扩大后就业转为增加。</p></li>
+</ul>
+<h3>第二组：客户可自行完成的行业：是否存在监管对就业替代的约束</h3>
+<figure class="chart"><img src="img/image4.png" alt="第二组 · 律所、翻译（假设值）"><figcaption><b>图 4</b>　第二组 · 律所、翻译（假设值）</figcaption></figure>
+<ul>
+<li><p><strong>律所</strong>：AI 首先在律所内部替代初级律师的部分工作，就业缓慢下降；随后客户借助 AI 自行起草简单合同，小额事务流失，就业下降加快。大额交易仍需律师签字并承担法律责任，监管对就业替代形成约束，就业最终稳定在一定水平。合伙人基本不受影响。</p></li>
+<li><p><strong>翻译</strong>：日常文件客户可自行翻译，法律也不要求必须由专业译者完成，就业持续下降，没有下限。保留下来的主要是公证翻译、法律文件等需要有人承担责任的业务。</p></li>
+</ul>
+<p>两个行业的演变路径相同，区别在于是否存在监管对就业替代的约束。</p>
+<h3>第三组：需求扩张有限或先扩张后饱和，部分业务转由客户自行完成的行业</h3>
+<figure class="chart"><img src="img/image5.png" alt="第三组 · 软件开发、广告与内容设计（假设值）"><figcaption><b>图 5</b>　第三组 · 软件开发、广告与内容设计（假设值）</figcaption></figure>
+<ul>
+<li><p><strong>软件开发</strong>：AI 降低了软件开发成本，原本不值得开发的项目也得以开展，企业先扩大招聘；随后不具备编程能力的人也能借助 AI 编写小型程序，简单需求转由客户自行完成；此后需求趋于饱和，就业下降。初级程序员最先受到影响，资深工程师到第三阶段才开始减少。</p></li>
+<li><p><strong>广告与内容设计</strong>：观众的时间有限，内容成本下降并不能带来更多观看，需求难以扩张；海报、文案等日常素材客户可自行生成，就业下降。负责整体策划的资深人员受影响较小。如果个性化广告带来的需求增长超出预期，其路径会更接近软件开发。</p></li>
+</ul>
+<h3>第四组：AI 仅在企业内部使用的行业</h3>
+<figure class="chart"><img src="img/image6.png" alt="第四组 · 客服、制造业质检（假设值）"><figcaption><b>图 6</b>　第四组 · 客服、制造业质检（假设值）</figcaption></figure>
+<ul>
+<li><p><strong>客服</strong>：客户遇到问题仍需联系企业，无法绕开企业；企业以 AI 承接来电，所需坐席持续减少。客服成本下降不会使通信套餐降价，也不会带来更多用户，因此就业只会下降，减少的主要是一线坐席。银行后台、保险理赔的情况大致相同。</p></li>
+<li><p><strong>制造业质检</strong>：AI 视觉检测替代了人工目检，质检员减少；设备维护技师的工作量反而增加。该行图中的初级人员指质检员，资深人员指维护技师。工厂成本中人工占比不高，产品降价空间有限，销量也难以增加。</p></li>
+</ul>
+<p><strong>汇总。</strong></p>
+<table>
+
+<thead>
+<tr>
+<th>行业</th>
+<th>在分类图中的路径</th>
+<th>就业总量</th>
+<th>受影响最大的人群</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生物制药研发</td>
+<td>长期处于扩张型</td>
+<td>增加</td>
+<td>资深研究人员受益最多</td>
+</tr>
+<tr>
+<td>医学影像</td>
+<td>扩张型 → 劳动节约型</td>
+<td>先增加后下降</td>
+<td>初级技师和低年资医生</td>
+</tr>
+<tr>
+<td>金融普惠服务</td>
+<td>劳动节约型 → 扩张型</td>
+<td>先稳定后增加</td>
+<td>信贷人员增加</td>
+</tr>
+<tr>
+<td>律所</td>
+<td>劳动节约型 → 双重收缩型，在监管约束处停止</td>
+<td>下降后趋稳</td>
+<td>初级律师</td>
+</tr>
+<tr>
+<td>翻译</td>
+<td>劳动节约型 → 双重收缩型，没有下限</td>
+<td>持续大幅下降</td>
+<td>各层级均下降，初级人员最重</td>
+</tr>
+<tr>
+<td>软件开发</td>
+<td>扩张型 → 分流型 → 双重收缩型</td>
+<td>先增加后下降</td>
+<td>初级程序员</td>
+</tr>
+<tr>
+<td>广告与内容设计</td>
+<td>劳动节约型 → 双重收缩型</td>
+<td>下降</td>
+<td>初级设计师和文案</td>
+</tr>
+<tr>
+<td>客服</td>
+<td>始终处于劳动节约型</td>
+<td>下降</td>
+<td>一线坐席</td>
+</tr>
+<tr>
+<td>制造业质检</td>
+<td>始终处于劳动节约型</td>
+<td>下降</td>
+<td>质检员减少，设备维护技师增加</td>
+</tr>
+</tbody>
+</table>
+<h2>九、AI 创造的新工作</h2>
+<p>第八节的九个行业都是现有行业。AI 还会创造此前不存在的职业，例如算力中心的建设与运维、AI 系统部署、AI 审计与评测、机器人维护。从历史看，这部分规模很大：2018 年美国六成以上的就业集中在 1940 年以后才出现的职业中（Autor 等 2024）。</p>
+<p>下图将目前已可预见的新行业分为三类，并与按历史速度推算的新工作总量进行比较，数值同样为假设。</p>
+<figure class="chart"><img src="img/image7.png" alt="AI 创造的新工作 · 可预见部分与按历史推算的总量（假设值）"><figcaption><b>图 7</b>　AI 创造的新工作 · 可预见部分与按历史推算的总量（假设值）</figcaption></figure>
+<ul>
+<li><p><strong>AI 自身的产业链</strong>（算力建设与运维、数据与训练服务、系统部署）最先出现，但在建设和部署高峰之后会有所回落。</p></li>
+<li><p><strong>信任与治理</strong>（AI 审计、评测、合规、内容鉴伪）随监管完善逐步增长。</p></li>
+<li><p><strong>成本下降后出现的新产品</strong>（个性化教育与健康管理、机器人维护、科研带动的新产业）出现最晚，但增长潜力最大。</p></li>
+</ul>
+<p>浅色区间高于实线的部分，代表目前尚无法预见的新工作；历史上大多数新工作在出现之前都难以预见。此外，新工作主要集中在高薪专业岗位和低薪服务岗位两端，第八节中被替代的初级律师、初级程序员和客服坐席，未必能够转入这些岗位。估算方法和候选名单见附录 C。</p>
+<h2>十、模型设定说明与尚待研究的问题</h2>
+<p>前九节的分析中，有几处需要作出具体设定。本节说明这些设定及其理由，并列出尚待研究的问题。</p>
+<h3>已确定的设定</h3>
+<ol type="1">
+<li><p><strong>专业服务行业的就业取决于大额事务。</strong> 客户借助 AI 自行处理的主要是小额事务；另一方面，部分客户先咨询 AI，发现问题严重后再委托律师，反而可能增加律所的大额业务。两种作用相抵之后，律所就业最终取决于大额事务的数量和金额。因此模型按事务金额加权估计 σ，而不是按事务件数计算（见第六节）。</p></li>
+<li><p><strong>监管约束是影响就业的政策变量。</strong> 哪些工作必须由持证人员完成、由谁承担责任，决定了制度门槛型行业就业的下限。例如，若法律允许 AI 出具某些法律文书，律所就业的下限会降低；若要求 AI 生成的内容必须由持证人员签字，下限会提高。模型把不同的监管设计作为不同情景处理。</p></li>
+<li><p><strong>门槛既可以来自监管，也可以来自市场地位。</strong> 管理咨询没有法定执业资格要求，但头部机构的垄断地位和行业声誉形成了与律所类似的门槛，客户不会轻易用 AI 替代。模型将其归入制度门槛型。</p></li>
+<li><p><strong>专业服务机构开发 AI 产品形成的岗位计入新工作。</strong> 律所推出订阅制 AI 工具后，一部分人员转为从事产品开发和维护，行业内部就业出现分化。这类岗位的规模受 AI 模型能力和市场需求规模限制（见附录 C）。</p></li>
+<li><p><strong>晋升约束暂用简单比例形式。</strong> 资深人员的供给受若干年前初级人员招聘规模的限制，模型暂以一个固定的晋升比例表示。若企业普遍减少初级岗位招聘，行业将在若干年后面临资深人员短缺，这为政策支持初级岗位招聘和在岗培养留出了空间（见附录 A）。</p></li>
+<li><p><strong>受时间约束的行业，需求规模按时长与单位价值的乘积计算。</strong> 视频、游戏等行业的用户时长接近每天 24 小时的上限后，需求规模的变化主要取决于用户为单位时长愿意支付的价值（见第四节）。</p></li>
+<li><p><strong>两种新工作估算方法的差距暂不作取舍。</strong> 若逐行业法估计的可预见新行业接近总量法的推算总量，可能是对新行业的预判过于乐观，也可能是 AI 创造新工作的速度确实快于历史。在取得实际数据之前，两种解释并存。</p></li>
+<li><p><strong>客户内部用工单独估计。</strong> σ 下降时，部分工作由客户企业的员工借助 AI 完成，记为 L<sub>c</sub>；这部分用工既不计入专业服务行业的就业，也不计入新工作 ν（见第六节）。</p></li>
+</ol>
+<h3>尚待研究的问题</h3>
+<ol type="1">
+<li><p><strong>质量与付费意愿的关系。</strong> 客户自行完成与委托专业机构完成的结果质量不同，客户的平均成本 P 需要按质量调整。这要求先确定客户愿意为更高的质量多支付多少。</p></li>
+<li><p><strong>增强型与替代型 AI 对新工作的影响是否对称。</strong> 历史研究发现，增强人的工作能力的技术促进新工作，替代人的技术抑制新工作。两者的强度是否相同，这一规律是否适用于 AI，尚需研究。</p></li>
+<li><p><strong>新职业出现后就业规模如何变化。</strong> 总量法要估计累计创造的岗位数和累计人年，需要知道新职业出现后就业规模的变化形态。美国可以利用普查职业索引和微观数据计算，中国目前缺乏系统统计（见附录 C）。</p></li>
+</ol>
+<h2>十一、相关研究</h2>
+<p>本模型各部分都有对应的已有研究。据目前检索，尚未见到把客户借助 AI 自行完成（σ）与需求扩张、层级分配放在同一框架中分析的研究。</p>
+<table>
+
+<thead>
+<tr>
+<th>研究</th>
+<th>主要内容</th>
+<th>对应本模型的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gershuny（1978）</td>
+<td>家庭借助耐用品和工具，自行完成原先向服务业购买的工作，即自助服务经济</td>
+<td>第二、五、六节的 σ</td>
+</tr>
+<tr>
+<td><a href="https://www.aeaweb.org/doi/10.1257/jep.33.2.3">Acemoglu 与 Restrepo（2019）</a></td>
+<td>把技术对劳动的影响分为替代效应、生产率效应和恢复效应（新任务）；美国近三十年就业增长放缓，原因是替代效应加强、新任务减少、生产率增长放缓</td>
+<td>ℓ、X、ν 的划分</td>
+</tr>
+<tr>
+<td>Bessen（2019）</td>
+<td>美国纺织、钢铁、汽车业自动化后就业先增后减，转折取决于需求弹性随市场饱和而下降</td>
+<td>第四节需求弹性、附录 B 转折点</td>
+</tr>
+<tr>
+<td><a href="https://www.nber.org/papers/w30389">Autor 等（2024）</a></td>
+<td>2018 年美国六成以上就业在 1940 年后出现的职业中；增强型创新促进新工作，替代型创新抑制新工作</td>
+<td>第九节、附录 C 总量法</td>
+</tr>
+<tr>
+<td><a href="https://www.nber.org/papers/w34986">Autor 等（2026）</a></td>
+<td>新工作有工资溢价，与技术相关的新工作溢价更高；年轻和受教育程度高的劳动者更可能进入新工作</td>
+<td>附录 C 技能对接</td>
+</tr>
+<tr>
+<td><a href="https://www.nber.org/papers/w33941">Autor 与 Thompson（2025）</a></td>
+<td>自动化去掉专业性较低的任务时，职业工资上升、就业减少；去掉专业性较高的任务时，工资下降、就业增加</td>
+<td>附录 A 层级分配</td>
+</tr>
+<tr>
+<td><a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/">Brynjolfsson、Chandar、Chen（2025，2026 年更新）</a></td>
+<td>美国工资单数据显示，AI 暴露度高的职业中 22–25 岁劳动者就业相对下降，截至 2026 年 6 月比暴露度低的同龄人低约 19%；主要通过减少招聘实现，集中在 AI 以替代为主的职业</td>
+<td>附录 A 初级层与晋升约束</td>
+</tr>
+<tr>
+<td><a href="https://www.brookings.edu/articles/is-generative-ai-a-job-killer-evidence-from-the-freelance-market">Hui、Reshef、Zhou（2024）</a></td>
+<td>ChatGPT 发布后，受影响较大的自由职业者接单量和收入下降</td>
+<td>第五、六节客户自行完成；附录 A 层级分配</td>
+</tr>
+<tr>
+<td><a href="https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2024.05420">Demirci、Hannane、Zhu（2025）</a></td>
+<td>自由职业平台上易被自动化的写作和编程类需求发布量下降约 21%，图像类下降约 17%；剩余需求更复杂、报酬更高</td>
+<td>第六节金额门槛</td>
+</tr>
+</tbody>
+</table>
+<p>最后一项研究的发现与第六节的门槛机制一致：客户自行完成的是简单需求，留给专业人员的是更复杂、报酬更高的部分。</p>
+<p>本模型与这些研究的主要区别有三点：一是把客户借助 AI 自行完成（σ）作为单独的因素，与需求扩张和劳动投入并列；二是用金额门槛和监管约束解释 σ 的下限；三是把就业总量、层级结构和时间路径放在同一套行业分析中。</p>
+<h2>附录 A　就业结构的层级分配</h2>
+<p>AI 对不同层级人员的影响不同。在律所中，起草、检索、审阅文书主要由初级律师完成，AI 容易替代；判断和签字担责由合伙人承担，AI 难以替代。因此律所总就业可能只小幅下降，初级律师却大幅减少，合伙人基本不变。层级结构不改变行业在 2×2 分类中的位置，但决定哪些人群受影响、工资差距如何变化。</p>
+<p>将单位产出劳动投入按层级 k 分解：</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><mo>=</mo><mi>X</mi><mo>⋅</mo><mi>σ</mi><mo>⋅</mo><msub><mi>ℓ</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ℓ</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub></mrow><msub><mi>g</mi><mi>k</mi></msub></mfrac></mrow></semantics></math></div>
+<p>专家层（E）与初级层（J）就业的相对变化，称为技能偏向指数：</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mfrac><msub><mi>L</mi><mi>E</mi></msub><msub><mi>L</mi><mi>J</mi></msub></mfrac><mo>=</mo><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mfrac><msub><mi>ℓ</mi><mi>E</mi></msub><msub><mi>ℓ</mi><mi>J</mi></msub></mfrac><mo>+</mo><mtext mathvariant="normal">业务构成效应</mtext></mrow></semantics></math></div>
+<ul>
+<li><p>B 大于 0 为技能偏向型：AI 与专家互补、替代初级人员，收入和机会向少数专家集中。律所和审计属于这一类型。</p></li>
+<li><p>B 小于 0 为技能压缩型：AI 使新手也能较好地完成工作，具备从业能力的人员增加，新手与资深人员的工资差距缩小。客服领域的实验显示，新手使用 AI 后生产率提高幅度最大。</p></li>
+<li><p>公式中 X 被约去：市场需求是否扩张，不影响各层级之间的比例。影响比例的只有两个因素：各层级被 AI 替代的程度差异，以及转由客户自行完成的业务原先由哪一层级承担。客户自行完成对各层级的影响，方向并不确定。小额事务原先多由初级人员承担，客户自行完成会进一步加重初级人员受到的影响。但自由职业平台的研究显示，生成式 AI 出现以后，受影响职业中经验多、要价高的自由职业者，合同和收入下降更明显（Hui、Reshef、Zhou 2024）。作者提出的一种可能解释是，经验较少的人借助 AI 也能交出接近顶尖水平的成果，客户就不再那么愿意为声誉多付钱。因此，客户自行完成或转向要价较低的人以后，先流失的可能是依靠质量差距 D<sub>q</sub> 收费的那部分业务，承担这部分业务的未必是初级人员。企业内部自动化主要减少初级人员的招聘：美国工资单数据显示，在 AI 暴露度高的职业中，22 至 25 岁劳动者的就业，比按低暴露度同龄人增速推算的水平低约 19%；资深人员没有类似差距（Brynjolfsson、Chandar、Chen 2025，2026 年修订）。两条途径的方向可能相反，技能偏向指数 B 的正负取决于哪一条占主导，不能预先按行业确定。现有研究没有将两条途径分开，调研应分别测量。</p></li>
+</ul>
+<p>资深人员由初级人员晋升而来。初级人员招聘减少，若干年后资深人员供给就会不足：</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>E</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>ρ</mi><mo>⋅</mo><msub><mi>L</mi><mi>J</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></div>
+<p>τ 为从初级晋升到资深所需的年数，ρ 为晋升率。该约束只适用于存在晋升阶梯的行业。由此，当前各层级的招聘规模会影响若干年后行业的资深人员供给。</p>
+<p>模型暂时采用上述简单比例约束。这一约束也为政策介入留出了空间：如果企业普遍减少初级岗位招聘，若干年后行业将面临资深人员短缺，对初级岗位招聘和在岗培养给予支持，可以缓解这一问题。</p>
+<h2>附录 B　时间路径：转折点与六类路径</h2>
+<p>2×2 分类本身不变，变化的是行业在其中的位置。行业应用 AI 初期，成本下降、需求增加，就业可能上升；随后市场趋于饱和，AI 承担的任务增多，需求增加不足以抵消劳动节省；AI 能力进一步提高后，客户可以自行完成部分工作，又有一部分需求流出行业。因此分析一个行业，需要说明其当前所处类型和移动方向。</p>
+<p>三个参数随时间变化：</p>
+<table>
+
+<thead>
+<tr>
+<th>参数</th>
+<th>变化方式</th>
+<th>表达式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动化程度 α<sub>k</sub>(t)</td>
+<td>先慢后快再趋缓的 S 形曲线，各层级速度不同</td>
+<td>α<sub>k</sub>(t) = α<sub>k</sub><sup>max</sup> / (1 + e^(−λ(t−t₀)))</td>
+</tr>
+<tr>
+<td>需求价格弹性 ε(t)</td>
+<td>市场越接近需求上限，降价带来的新增需求越少</td>
+<td>ε 随 X(t) / X<sub>max</sub> 上升而下降</td>
+</tr>
+<tr>
+<td>专业服务占比 σ(t)</td>
+<td>AI 能力越强，客户可自行完成的工作越多，最低降至 σ<sub>min</sub></td>
+<td>σ(t) = σ<sub>min</sub> + (1 − σ<sub>min</sub>)·S(t)，S(t) 从 1 开始递减</td>
+</tr>
+</tbody>
+</table>
+<p>就业由增加转为减少的转折点：AI 应用越深，临界弹性 ε* 越高；市场越接近饱和，实际弹性 ε 越低。两条曲线相交的时点 t̂ 即为转折点：</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>t</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>ε</mi><mo>*</mo></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>t</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow></semantics></math></div>
+<p>转折点之前就业增加，之后就业下降，呈倒 U 形。Bessen（2019）对美国纺织、钢铁、汽车业的研究观察到了这种形态。</p>
+<p>行业在分类图中的四种移动方向：</p>
+<ul>
+<li><p>向左：市场趋于饱和，AI 承担的任务增多，需求增加不足以抵消劳动节省。</p></li>
+<li><p>向下：AI 能力提高到客户可以自行使用的程度。</p></li>
+<li><p>向右：出现新产品，或服务单个客户的成本下降，原先无利可图的客户被纳入服务。</p></li>
+<li><p>向上：监管要求某些工作必须由持证人员负责。</p></li>
+</ul>
+<p>一条路径由三个要素决定：起始类型；纵向移动（不移动、向下且有下限、向下且无下限）；横向移动（不移动、向左、向右）。下表为六类常见路径，例子均为推测。</p>
+<table>
+
+<thead>
+<tr>
+<th>路径</th>
+<th>移动过程</th>
+<th>例子</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>饱和型</td>
+<td>扩张型 → 劳动节约型</td>
+<td>传统制造业（历史上的纺织、钢铁）、医学影像</td>
+<td>仅向左移动</td>
+</tr>
+<tr>
+<td>分流后饱和型</td>
+<td>扩张型 → 分流型 → 双重收缩型</td>
+<td>软件开发</td>
+<td>先向下、再向左，没有下限</td>
+</tr>
+<tr>
+<td>制度下限型</td>
+<td>劳动节约型 → 双重收缩型，在监管约束处停止</td>
+<td>律所、税务咨询与申报</td>
+<td>向下移动至监管约束处停止</td>
+</tr>
+<tr>
+<td>静止型</td>
+<td>始终处于劳动节约型</td>
+<td>客服、制造业质检</td>
+<td>不移动</td>
+</tr>
+<tr>
+<td>直落型</td>
+<td>劳动节约型 → 双重收缩型，没有下限</td>
+<td>翻译</td>
+<td>路径与制度下限型相同，但没有下限</td>
+</tr>
+<tr>
+<td>门槛下移型</td>
+<td>劳动节约型 → 扩张型</td>
+<td>金融普惠服务</td>
+<td>向右移动</td>
+</tr>
+</tbody>
+</table>
+<p>每个行业最终给出三项结果：就业总量的时间路径；转折点的大致时间及开始向下移动的时间；各层级的就业结构。</p>
+<h2>附录 C　AI 创造的新工作：估算方法</h2>
+<p>新工作指此前不存在的职业中的就业。<a href="https://www.nber.org/papers/w30389">Autor 等（2024）</a>发现，2018 年美国略高于 60% 的就业集中在 1940 年以后才出现的职业中。只分析现有行业会遗漏尚未出现的工作，结论会系统性地偏向悲观。新工作有两种估算方法：按历史上新工作出现的速度推算总量（总量法），或逐一推测可能出现的新行业（逐行业法）。两种方法各有局限，需要结合使用。</p>
+<p>以下几类增长不计为新工作：现有行业推出新产品或覆盖新客户带来的增长，计入原行业的 X；照护、现场体验等已有职业的需求增加，属于“更多工作”而非新工作；新的内容形态如果只是挤占其他娱乐的时间，只计净增部分。</p>
+<p>专业服务机构自行开发 AI 产品形成的岗位计入新工作。例如律所推出订阅制 AI 工具后，一部分人员转为从事产品开发和维护，行业内部就业出现分化：传统法律服务岗位减少，产品岗位增加。这类岗位的规模受模型能力和市场需求规模限制。</p>
+<p>新行业的规模有三种衡量口径：</p>
+<table>
+
+<thead>
+<tr>
+<th>口径</th>
+<th>含义</th>
+<th>计算方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时点规模 S(t)</td>
+<td>某一年从事这类新工作的人数</td>
+<td>驱动量(t) × 单位就业(t)</td>
+</tr>
+<tr>
+<td>累计创造 C(T)</td>
+<td>截至某年累计新增的岗位数</td>
+<td>各年新增岗位之和</td>
+</tr>
+<tr>
+<td>累计人年 W(T)</td>
+<td>截至某年累计提供的就业量（人 × 年）</td>
+<td>各年就业人数之和</td>
+</tr>
+</tbody>
+</table>
+<p>持续增长的新行业，累计创造的岗位数等于当年就业人数；先增后减的新行业，累计创造的岗位数远大于最终保留的人数。三种口径都不能说明被替代人员是否找到了新工作，这一问题在本附录最后讨论。</p>
+<p><strong>数据现状。</strong> 新职业出现后规模如何变化，美国有可用的基础数据：Autor 等将历版普查职业索引中新增的职业名称与普查微观数据对接，可以按职业出现的年代追踪就业规模；据其概述，2011–2023 年美国约 18% 的就业集中在 1970 年以后出现的职业中。但公开摘要中未见按职业逐年的规模曲线，需要查阅论文原文图表或自行从微观数据中计算。中国目前没有新职业从业人数的系统统计，可见的只有职业技能评价人次等间接指标，网络上流传的“人才缺口”数字大多没有可靠出处。</p>
+<h3>总量法</h3>
+<p>总量法依据历史上新工作出现的速度，再按 AI 的特点进行调整。<a href="https://www.philadelphiafed.org/-/media/frbp/assets/working-papers/2009/wp09-17.pdf">Lin（2011）</a>估计，2000 年约 5% 的美国劳动者从事新出现的工作。但其中一部分来自人口老龄化和收入增长，例如新的照护类工作，与技术无关；AI 只影响技术带来的那一部分。Autor 等还发现，增强人的工作能力的技术会促进新工作出现，直接替代人的技术会减缓新工作出现。因此 AI 能创造多少新工作，取决于它主要被用于增强还是替代人的工作。</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>S</mi><mi>ν</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>E</mi></mfrac><mo>=</mo><msub><mi>κ</mi><mi>c</mi></msub><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>ω</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><msubsup><mi>r</mi><mi>k</mi><mtext mathvariant="normal">non</mtext></msubsup><mo>+</mo><msubsup><mi>r</mi><mi>k</mi><mtext mathvariant="normal">tech</mtext></msubsup><mo>⋅</mo><msub><mi>m</mi><mi>k</mi></msub><mo>⋅</mo><msub><mi mathvariant="normal">Λ</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>a</mi><mi>k</mi></msub><mspace width="0.167em"></mspace><msub><mi>β</mi><mi>a</mi></msub><mo>−</mo><msub><mi>d</mi><mi>k</mi></msub><mspace width="0.167em"></mspace><msub><mi>β</mi><mi>d</mi></msub></mrow></semantics></math></div>
+<table>
+
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ω<sub>k</sub></td>
+<td>技能层级 k 在总就业中的占比</td>
+</tr>
+<tr>
+<td>r<sub>k</sub><sup>non</sup></td>
+<td>人口老龄化、收入增长等非技术因素产生新工作的速度</td>
+</tr>
+<tr>
+<td>r<sub>k</sub><sup>tech</sup></td>
+<td>历史上技术产生新工作的速度；1980 年以后新工作主要出现在高薪专业岗位，其次是低薪服务岗位</td>
+</tr>
+<tr>
+<td>m<sub>k</sub></td>
+<td>AI 修正系数：大于 1 表示 AI 比以往技术更能促进新工作</td>
+</tr>
+<tr>
+<td>a<sub>k</sub>、d<sub>k</sub></td>
+<td>在该层级中，AI 用于增强和用于替代的比例</td>
+</tr>
+<tr>
+<td>β<sub>a</sub>、β<sub>d</sub></td>
+<td>增强型技术促进新工作、替代型技术抑制新工作的强度</td>
+</tr>
+<tr>
+<td>Λ<sub>k</sub>(T)</td>
+<td>新工作从技术出现到成为正式职业需要时间，截至 T 年只有一部分已经出现</td>
+</tr>
+<tr>
+<td>κ<sub>c</sub></td>
+<td>国别口径差异：中国《职业分类大典》有 1999、2015、2022 年三版，其间分批发布新职业，与美国普查识别新职业的方式不同</td>
+</tr>
+</tbody>
+</table>
+<figure class="chart"><img src="img/image8.png" alt="总量法驱动树 · 新工作时点规模的分解"><figcaption><b>图 8</b>　总量法驱动树 · 新工作时点规模的分解</figcaption></figure>
+<p>图中彩色框为 AI 发挥作用的环节。总量法只能估计某一年的就业规模 S。</p>
+<h3>逐行业法</h3>
+<p>逐行业法列出目前已有迹象的新行业，将每个行业的就业表示为驱动量与单位就业的乘积。例如机器人维护的就业人数，等于机器人保有量乘以每台机器人所需的维护人员。以下名单为推测，各项规模尚未估计。</p>
+<table>
+
+<thead>
+<tr>
+<th>候选新行业</th>
+<th>就业 = 驱动量 × 单位就业</th>
+<th>时间形态</th>
+<th>主要技能层级</th>
+<th>与已有行业的重叠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算力基础设施建设</td>
+<td>新增算力投资 × 单位投资所需施工人员</td>
+<td>建设峰型</td>
+<td>中低技能</td>
+<td>与建筑业重叠，仅计增量</td>
+</tr>
+<tr>
+<td>算力基础设施运维</td>
+<td>累计装机规模 × 单位装机所需运维人员</td>
+<td>S 形持续型</td>
+<td>中等技能</td>
+<td>无</td>
+</tr>
+<tr>
+<td>数据与模型训练服务</td>
+<td>训练需求 × 人工数据占比 × 单位数据所需人员</td>
+<td>驼峰型</td>
+<td>从低技能到专家</td>
+<td>无</td>
+</tr>
+<tr>
+<td>AI 系统集成与部署</td>
+<td>采用 AI 的企业数 × 每家企业部署所需人员 × （1 − 部署工具的自动化程度）</td>
+<td>驼峰型</td>
+<td>专家层</td>
+<td>与 IT 服务业重叠</td>
+</tr>
+<tr>
+<td>AI 审计、评测与合规</td>
+<td>受监管的 AI 应用数 × 法规要求的审核强度 × 单次审核所需人员</td>
+<td>S 形持续型</td>
+<td>专家层</td>
+<td>与审计、法律服务重叠</td>
+</tr>
+<tr>
+<td>AI 安全与内容鉴伪</td>
+<td>风险事件数量 × 平台审核要求 × 单位事件所需人员</td>
+<td>S 形持续型</td>
+<td>中等技能</td>
+<td>与内容审核重叠</td>
+</tr>
+<tr>
+<td>个性化教育与健康管理</td>
+<td>新覆盖人数 × 人均所需人员（人机协作后）</td>
+<td>S 形持续型</td>
+<td>技能压缩型</td>
+<td>与教育、医疗的服务范围扩大重叠，需剔除重复</td>
+</tr>
+<tr>
+<td>机器人部署与维护</td>
+<td>机器人保有量 × 单台维护所需人员 + 新增数量 × 单台部署所需人员</td>
+<td>S 形持续型</td>
+<td>中等技能</td>
+<td>与设备维修业重叠</td>
+</tr>
+<tr>
+<td>科研带动的新产业</td>
+<td>在研新产品数 × 成功率 × 每个上市产品带动的就业</td>
+<td>滞后增长型</td>
+<td>两端：专家与生产人员</td>
+<td>无</td>
+</tr>
+<tr>
+<td>新型互动内容</td>
+<td>新增的用户时长 × 单位时长所需人员</td>
+<td>净零型</td>
+<td>两端</td>
+<td>与已有娱乐业共享 24 小时</td>
+</tr>
+</tbody>
+</table>
+<figure class="chart"><img src="img/image9.png" alt="候选新行业就业的五种时间形态 · 示意"><figcaption><b>图 9</b>　候选新行业就业的五种时间形态 · 示意</figcaption></figure>
+<p>曲线仅表示变化形态，不代表估计值。对于先增后减的行业，若只看峰值年份的规模，会把短期就业误当作长期就业。</p>
+<h3>两种方法的结合与被替代人员的去向</h3>
+<p>总量法估计新工作的总体规模，逐行业法说明新工作的具体构成和出现顺序。两者之差即为目前尚无法预见的新工作。具体做法：</p>
+<ol type="1">
+<li><p>两种方法只在时点规模 S 上比较，并且比较同一年份、同一技能层级。</p></li>
+<li><p>总体规模以总量法为准，行业构成和时间顺序以逐行业法为准。</p></li>
+<li><p>总量法的估计减去逐行业法剔除重复后的估计，即为尚无法预见的新工作，按历史规律分配到高薪专业岗位和低薪服务岗位两端。</p></li>
+<li><p>若可预见部分接近甚至超过总量，应先检查逐行业法是否把峰值年份的规模当作长期规模、是否存在重复计算，再考虑 AI 创造新工作的速度是否快于历史。历史上大多数新工作在出现之前都难以预见。</p></li>
+</ol>
+<p>新工作总量充足，并不意味着被替代人员都能找到新工作。例如被 AI 替代的初级律师，很难转岗从事算力中心运维。记技能层级 k 被替代的岗位为 R<sub>k</sub>，新工作在技能层级 j 的岗位为 N<sub>j</sub>，从 k 转入 j 的可行程度为 T<sub>kj</sub>，它取决于两类工作的技能差距、再培训所需时间和工作地点：</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mo>≤</mo><msub><mi>T</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mi>R</mi><mi>k</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>A</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mo>≤</mo><msub><mi>N</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>U</mi><mi>k</mi></msub><mo>=</mo><msub><mi>R</mi><mi>k</mi></msub><mo>−</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>A</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></mrow></semantics></math></div>
+<p>A<sub>kj</sub> 为从层级 k 转入层级 j 的人数，U<sub>k</sub> 为层级 k 中未找到新工作的人数。由于新工作集中在高薪和低薪两端，而被替代人员多为初级人员，即使新工作总数超过被替代的岗位数，仍会有大量人员难以转岗。</p>
+<h2>附录 D　行业特殊情况与模型参数对照</h2>
+<p>将模型应用于某一行业时，先对照下表判断该行业是否存在以下情况，再调整对应的参数。</p>
+<table>
+
+<thead>
+<tr>
+<th>情况</th>
+<th>含义</th>
+<th>对应参数</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>派生需求</td>
+<td>该项工作只占最终产品成本的一小部分。客服成本下降，通信套餐几乎不会降价，用户也不会因此增加</td>
+<td>ε</td>
+<td>客服、后台、质检</td>
+</tr>
+<tr>
+<td>需求上限</td>
+<td>时间、生理或法规限制了需求，降价也无法带来更多需求</td>
+<td>X<sub>max</sub></td>
+<td>视频、游戏、餐饮、法定审计</td>
+</tr>
+<tr>
+<td>供给约束</td>
+<td>价格由政府规定，患者需要排队，服务量取决于医院的接诊能力</td>
+<td>X</td>
+<td>医学影像、基层医疗</td>
+</tr>
+<tr>
+<td>服务范围扩大</td>
+<td>服务单个客户的成本下降，原先无利可图的客户也能得到服务</td>
+<td>X</td>
+<td>金融普惠服务、财富管理</td>
+</tr>
+<tr>
+<td>新产品与时滞</td>
+<td>AI 带来新产品，但需要多年才能转化为就业，期间还会受融资环境等因素干扰</td>
+<td>X<sub>max</sub>、ν</td>
+<td>生物制药研发</td>
+</tr>
+<tr>
+<td>按工时计费</td>
+<td>律所借助 AI 将 10 小时的工作压缩到 3 小时，只能收取 3 小时的费用，因此采用 AI 的动力不足；改为按件计费后，节省的成本才转为利润</td>
+<td>α、φ</td>
+<td>律所、按人天计费的 IT 外包</td>
+</tr>
+<tr>
+<td>客户自行完成</td>
+<td>客户借助 AI 自行完成，不再委托专业服务机构（见第五、六节）</td>
+<td>σ</td>
+<td>律所、翻译、软件、设计</td>
+</tr>
+</tbody>
+</table>
+
+</article></body></html>
